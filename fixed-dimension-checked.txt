@@ -1,0 +1,3 @@
+'DimensionCheck.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionCheck.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionCheck.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

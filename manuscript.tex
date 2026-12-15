@@ -1,0 +1,2197 @@
+% !TeX program = pdflatex
+% Standalone research manuscript. Run pdflatex three times for cross-references.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage[letterpaper,hmargin=1.07in,vmargin=1.04in,headheight=15pt]{geometry}
+\usepackage{enumitem,placeins}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Completion of equiangular line systems near the Gerzon bound},
+pdfauthor={Valjakas Djaljapayan, Zhen-Qi Liao, Wei-Hsuan Yu}}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\emergencystretch=1.5em
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\begin{document}
+\title[Completion near the Gerzon bound]{Completion of equiangular line systems\\ near the Gerzon bound}
+
+\author[V. Djaljapayan]{Valjakas Djaljapayan}
+\address[All authors]{Department of Mathematics, National Central University, No. 300, Zhongda Road, Zhongli District, Taoyuan City 320317, Taiwan}
+\email[Valjakas Djaljapayan]{115281004@cc.ncu.edu.tw}
+
+\author[Z.-Q. Liao]{Zhen-Qi Liao}
+\email[Zhen-Qi Liao]{l0911487082@gmail.com}
+
+\author[W.-H. Yu]{Wei-Hsuan Yu}
+\email[Wei-Hsuan Yu]{whyu@math.ncu.edu.tw}
+
+\date{15 December 2026}
+\subjclass[2020]{Primary 52C35. Secondary 05B40, 15A63, 11H31}
+\keywords{Equiangular lines, Gerzon bound, flat bilinear forms, tight spherical designs, rank rigidity}
+
+\begin{abstract}
+Let $q\ge3$ be odd, $d_q=q^2-2$ and $D_q=\binom{d_q+1}{2}$.
+We prove that every set of $D_q-k$ real equiangular lines of common
+cosine $1/q$ in $\R^{d_q}$ has a unique completion to $D_q$ lines
+whenever $k\le(q^2+1)/2+\mathbf{1}_{3\nmid q}$.
+The proof rests on a sharp rank inequality for flat symmetric
+bilinear maps. A refinement gives the range $k\le 0.503q^2$ for
+$q\ge101$. For all sufficiently large $q$ the latter conclusion
+holds throughout the ambient interval $d_q\le d\le(q+2)^2-3$,
+where the lines necessarily span a $d_q$-dimensional subspace.
+For unrestricted angles and $d\ge7$, the maximum is either
+$\binom{d+1}{2}$ or at most $\lfloor(d^2-5)/2\rfloor$.
+Known exclusions of tight spherical designs give upper bounds
+of $1101$, $3118$ and $13941$ in dimensions $47$, $79$ and $167$.
+We also establish proportional gaps under additional congruence
+or covering hypotheses.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Let $N_\alpha(d)$ denote the largest cardinality of a set of lines
+through the origin in $\R^d$ whose unit representatives satisfy
+$|\langle x_i,x_j\rangle|=\alpha$ for $i\ne j$, where $0\le\alpha<1$.
+Write $N(d)=\max_\alpha N_\alpha(d)$. Gerzon's absolute bound
+\cite{LemmensSeidel1973} is
+\[
+ N(d)\le \binom{d+1}{2}.
+\]
+A system attaining this bound is called \emph{tight}. Its rank-one
+projectors form a basis of the real symmetric matrices. If a system
+falls short of the bound by $k$, its projectors leave a space of
+dimension $k$ unaccounted for. We ask when this space contains
+the projectors needed to complete the system.
+
+For an odd integer $q\ge3$ put
+\begin{equation}\label{eq:critical-parameters}
+ d_q=q^2-2,\qquad D_q=\binom{d_q+1}{2},\qquad R_q=(q+2)^2-3.
+\end{equation}
+At the \emph{critical dimension} $d_q$ the relative bound for
+cosine $1/q$ agrees with the absolute bound. The integer
+$k=D_q-n$ will be called the deficiency at this angle.
+A completion retains all $n$ original lines and adds $k$ distinct
+lines at the same angle. Uniqueness refers to the added set of
+lines with the original system fixed in its span.
+
+\subsection{Main results}
+The largest deficiency covered by our main theorem is
+\[
+ L_q=\begin{cases}
+ (q^2+1)/2+\mathbf{1}_{3\nmid q},&3\le q<101,\\
+ \lfloor0.503q^2\rfloor,&q\ge101 .
+ \end{cases}
+\]
+Here the indicator adds one precisely when $3$ does not divide $q$.
+
+\begin{theorem}[Completion at the critical dimension]\label{thm:completion}
+Let $q\ge3$ be odd. Every system of $D_q-k$ lines of common
+cosine $1/q$ in $\R^{d_q}$ with $0\le k\le L_q$ has a unique
+completion to $D_q$ lines in that space.
+\end{theorem}
+
+Two integer rank bounds give $k\le(q^2+1)/2+\mathbf{1}_{3\nmid q}$ as a sufficient condition for every odd $q\ge3$.
+The improvement for $q\ge101$ uses additional metric identities
+satisfied by the residual space. In both ranges we start with
+an arbitrary partial system. No ambient tight system is assumed.
+There is also a larger range for uniqueness alone.
+By Corollary~\ref{cor:overlap}, for odd $q\ge11$ a completion,
+if one exists, is unique whenever $k<(q-1)(q^2-1)$.
+
+\begin{corollary}[An unconditional alternative]\label{cor:global-gap}
+For every integer $d\ge7$,
+\begin{equation}\label{eq:global-gap}
+ N(d)=\binom{d+1}{2}\qquad\text{or}\qquad
+ N(d)\le\left\lfloor\frac{d^2-5}{2}\right\rfloor.
+\end{equation}
+In the second case $N(d_q)\le D_q-L_q-1$ at critical dimensions,
+and $N(d)\le\binom d2$ at all other dimensions.
+\end{corollary}
+
+In a larger ambient space the obstacle is to recover the dimension
+of the span. For example, the orthogonal complement of the original
+projectors in $\Sym_{d_q+1}$ has dimension $k+d_q+1$. Even one
+extra dimension thus changes the parameter in the completion
+argument by an amount comparable to the entire range of the theorem.
+
+\begin{theorem}[Completion in a larger space]\label{thm:ambient}
+Suppose that $D_q-k$ equiangular lines of common cosine $1/q$ have
+span dimension at most $R_q$. Under either of the following hypotheses
+they span $d_q$ dimensions and have a unique completion in their span.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $q\ge5$ is odd and $k=1$.
+\item $q$ is sufficiently large and odd, and $0\le k\le L_q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[An interval of dimensions]\label{cor:interval}
+Suppose $N(d_q)<D_q$. For odd $q\ge19$,
+\[
+ N(d)\le D_q-2\qquad(d_q\le d\le R_q).
+\]
+For all sufficiently large odd $q$ the stronger bound
+\begin{equation}\label{eq:plateau}
+ N(d)\le D_q-L_q-1\qquad(d_q\le d\le R_q)
+\end{equation}
+holds under the same exclusion.
+\end{corollary}
+
+For small parameters the two arguments give different numerical
+improvements. The first numerical column in Table~\ref{tab:intro}
+is the bound deduced by Glazyrin and Yu from nonexistence at equality
+\cite[after Theorem~4]{GlazyrinYu2018}. The last column uses part
+\textup{(i)} of Theorem~\ref{thm:ambient}. The middle column uses
+Theorem~\ref{thm:completion} at the left endpoint alone.
+\begin{table}[htbp]
+\centering
+\caption{Unrestricted-angle bounds on three intervals.}\label{tab:intro}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Interval & Glazyrin--Yu & Here at $d_q$ & Here on the interval\\
+\midrule
+$47\le d\le75$ & $1\,127$ & $1\,101$ & $1\,126$\\
+$79\le d\le116$ & $3\,159$ & $3\,118$ & $3\,158$\\
+$167\le d\le221$ & $14\,027$ & $13\,941$ & $14\,026$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Earlier work and the role of completion}
+Lemmens and Seidel \cite{LemmensSeidel1973} recorded the absolute
+and relative bounds and Neumann's reciprocal-angle condition.
+The tight systems in the dimensions $d_q$ correspond to tight
+spherical $5$-designs \cite{DGS1977}. At the prescribed cosine $1/q$,
+Yu \cite[Theorem~1.1]{Yu2017} obtained the bound $D_q$ for
+$d_q\le d\le3q^2-16$. Glazyrin and Yu
+\cite[Theorems~2 and~4]{GlazyrinYu2018} proved the unrestricted
+bound $D_q$ on $[d_q,R_q]$ for $q\ge19$ and determined the span
+at equality. Excluding equality then gives $D_q-1$.
+See also the semidefinite bounds of de Laat et al.\
+\cite[Section~6.1]{deLaat2022} and the pillar decomposition of
+King and Tang \cite{KingTang2019}.
+
+Balla's matrix projection theorem \cite[Theorem~1.2]{Balla2025}
+gives $N_{1/q}(d)\le\max\{D_q,2d\}$. We use it to localize the
+angle and use its underlying projection inequality to control
+the span. The eventual fixed-angle results of Jiang et al.\
+\cite{JiangEtAl2021}, Ge and Liu's work on Balla's stronger conjecture \cite{GeLiu}, and our prescribed-angle results \cite{DLY} concern a different dependence on the angle.
+Here $q$ grows and the ambient dimension is of order $q^2$.
+For cosine $1/3$ there are also classification results for maximal
+Seidel matrices \cite{CKMY2021}. Near equality in the relative
+bound, Greaves et al.\ \cite[Theorem~5.21 and Remark~5.22]{GKMS2016}
+gave spectral restrictions on Seidel matrices.
+
+The distinction between the earlier bounds and our main result
+can be seen at $q=7$. Nonexistence at equality rules out $1128$
+lines in dimension $47$. We prove that every system with
+$1102$ through $1127$ lines there would complete to $1128$ lines. The same mechanism applies throughout the range of Theorem~\ref{thm:completion}. The arithmetic inputs of
+Bannai, Munemasa and Venkov \cite{BMV2005}, Nebe and Venkov
+\cite{NebeVenkov2013} and Xu \cite{Xu2026} exclude particular tight
+endpoints. We use those exclusions only after proving completion.
+
+\subsection{Method}
+For representatives of squared norm $q$, put $P_i=v_iv_i^{\mathsf T}$.
+The inner product
+\[
+ g(A,C)=\tr(AC)-q^{-2}\tr(A)\tr(C)
+\]
+makes the $P_i$ orthogonal. In dimension $d_q$ its inverse metric
+has a completely symmetric fourth-order tensor. After subtracting
+the contributions of the $P_i$ we obtain a flat bilinear map with
+target dimension $k$. If no line can be added, the coefficient
+space of this map contains no rank-one form. For the effective
+source dimension $s$, the key inequalities are
+\[
+ \left\lceil\frac{q^2k}{q^2-1+k}\right\rceil\le s
+ \le\left\lfloor\frac{2k}{3}\right\rfloor .
+\]
+The lower bound uses two traces. The upper bound follows from a
+rank estimate for pairs of subspaces, proved in Section~\ref{sec:flat}.
+The coefficient $3/2$ in the equivalent inequality $k\ge3s/2$
+is sharp for abstract flat maps.
+
+We next refine the trace argument and study the span by projecting
+onto leading eigenspaces of the frame operator. Finally, we obtain
+gaps of order $q^4$ under extra arithmetic hypotheses. The last
+section explains why such gaps are needed for a strict asymptotic
+improvement of Gerzon's bound.
+
+Throughout, $\Sym_d$ is the space of real symmetric $d\times d$
+matrices. Subscripts $\mathrm F$ and $\mathrm{op}$ denote the
+Frobenius and operator norms. We write $A\succeq0$ for positive
+semidefiniteness and $J$ for the all-ones matrix of the indicated size.
+
+\section{The rank of a flat bilinear map}\label{sec:flat}
+Let $W,E$ be finite-dimensional real Euclidean spaces. A symmetric
+bilinear map $\beta:W\times W\to E$ is \emph{flat} if
+\begin{equation}\label{eq:flat}
+ \langle\beta(x,y),\beta(z,w)\rangle
+ =\langle\beta(x,z),\beta(y,w)\rangle .
+\end{equation}
+Together with symmetry this makes the four-linear expression fully
+symmetric. We assume that the values of $\beta$ span $E$. Put
+\[
+ J_x y=\beta(x,y),\qquad
+ \mathcal F(V)=\spn\{\beta(v,w):v\in V,\ w\in W\},\qquad
+ B_h(z,w)=\langle h,\beta(z,w)\rangle .
+\]
+For subspaces $V,U\subseteq W$, let $p(V,U)$ be the rank of the
+pairing between $\mathcal F(V)$ and $\mathcal F(U)$ induced by the
+inner product of $E$. We call the pair nondegenerate if
+$\beta(v,U)=0$ for $v\in V$ forces $v=0$, and likewise after
+interchanging the two subspaces.
+
+\begin{lemma}[Pairing rank]\label{lem:pair}
+If no coefficient form $B_h$ has rank one, then every nondegenerate
+pair satisfies
+\begin{equation}\label{eq:pair}
+ p(V,U)\ge \tfrac34(\dim V+\dim U).
+\end{equation}
+In addition, if both subspaces are nonzero and
+$\beta(v,u)\ne0$ for all nonzero $v\in V,u\in U$, then
+$\dim\spn\beta(V,U)\ge\dim V+\dim U-1$. This last assertion
+requires no restriction on coefficient ranks.
+\end{lemma}
+
+\begin{proof}
+Write $a=\dim V$, $c=\dim U$. We first prove the last assertion.
+Minimize $\|\beta(x,y)\|^2$ on the product of the unit spheres of
+$V$ and $U$. At a minimizing pair, $e=\beta(x,y)\ne0$ and the map
+\[
+ (v,u)\longmapsto\beta(v,y)+\beta(x,u),
+ \qquad v\in V\cap x^\perp,\quad u\in U\cap y^\perp
+\]
+has image perpendicular to $e$. If a nonzero pair lies in its
+kernel, normalize $x+tv$ and $y+tu$ separately. The coefficient
+of $t^2$ in the objective is
+\[
+ 2\langle e,\beta(v,u)\rangle-(\|v\|^2+\|u\|^2)\|e\|^2
+ =-2\|\beta(v,y)\|^2-(\|v\|^2+\|u\|^2)\|e\|^2<0
+\]
+by flatness. This contradicts minimality. The image and $e$ thus
+give at least $a+c-1$ dimensions.
+
+We prove \eqref{eq:pair} by induction on $a+c$. If one space is
+zero, both are zero. Suppose there are nonzero $x\in V$, $y\in U$
+with $\beta(x,y)=0$. Set
+\[
+ Y=U\cap\ker J_x,\qquad V_0=\{v\in V:\beta(v,Y)=0\}.
+\]
+Both are nonzero proper subspaces, since $x\in V_0$ and the pair
+is nondegenerate. Choose complements $V=V_0\oplus V_1$ and
+$U=Y\oplus U_1$. The pairs $(V_0,U_1)$ and $(V_1,Y)$ are
+nondegenerate. For example, the right kernel of the first lies
+in $U_1\cap\ker J_x=0$, and its left kernel annihilates all of $U$.
+Flatness gives $\mathcal F(V_0)\perp\mathcal F(Y)$. Restrict the
+image of $\mathcal F(U)\to\mathcal F(V)^*$ to $\mathcal F(V_0)$.
+The kernel of restriction contains the image of $\mathcal F(Y)$.
+It follows that
+\[
+ p(V,U)\ge p(V_0,U)+p(V,Y)
+ \ge p(V_0,U_1)+p(V_1,Y),
+\]
+and induction applies.
+
+In the remaining case $H=\spn\beta(V,U)$ lies in both
+$\mathcal F(V)$ and $\mathcal F(U)$. Positivity and the first
+part of the proof give $p(V,U)\ge\dim H\ge a+c-1$. This suffices
+for $a+c\ge4$. If $V=\R x$ and $U=\R y$, the form
+$B_{\beta(x,y)}=J_x^{\mathsf T}J_y$ has rank $p(V,U)$. It is nonzero
+and hence has rank at least two.
+
+By symmetry the last case is $V=\R x$, $\dim U=2$.
+If $p(V,U)=2$, the orthogonal projection of $\mathcal F(U)$ onto
+$\mathcal F(V)$ has image $H=J_xU$. Denote the projection onto $H$
+by $P_H$. For $h=J_xy$ with $y\in U$, flatness gives
+\[
+ B_h(z,w)=\langle J_xz,J_yw\rangle
+         =\langle P_HJ_xz,J_yw\rangle.
+\]
+Every such form kills $\ker(P_HJ_x)$, to which $U$ is a complement.
+For $h_0=P_H\beta(x,x)$ its restriction to $U$ is
+$\langle J_x\cdot,J_x\cdot\rangle$, which is positive definite.
+Choose $h\in H$ independent of $h_0$. The two restrictions remain
+independent because they determine the full forms and $h\mapsto B_h$
+is injective. Diagonalize the second form relative to the first.
+The two eigenvalues are distinct. Subtracting either eigenvalue times
+the first form gives a form of rank one on $U$, and hence on $W$,
+a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:flat}
+If the common kernel $\{x:\beta(x,W)=0\}$ is zero and no coefficient
+form has rank one, then $\dim E\ge3\dim W/2$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:pair} with $V=U=W$.
+\end{proof}
+
+\begin{corollary}[Successive extraction]\label{cor:remove}
+Let the common kernel be zero and put $s=\dim W$, $k=\dim E$.
+Some orthonormal basis of $E$ gives at least $3s-2k$ rank-one
+coefficient forms. In particular, if $k=s+e$ with $e\ge0$,
+at most $3e$ forms need remain after extraction.
+\end{corollary}
+\begin{proof}
+Choose an orthonormal family of maximal size $j$ giving rank-one
+forms. Project $\beta$ to the orthogonal complement of the family.
+The projected map is flat since each removed term in the four-linear
+identity is fully symmetric. Its values span a space of dimension
+$k-j$. Its common kernel has dimension at most $j$, since the $j$
+removed rank-one forms have kernels of codimension one and the
+intersection of all the kernels is zero. Restrict to the orthogonal
+complement of this common kernel. No rank-one coefficient form
+remains by maximality, so Corollary~\ref{cor:flat} gives
+$k-j\ge3(s-j)/2$.
+\end{proof}
+
+Morvan \cite[Theorem~5]{Morvan} proves complete decomposition
+for $k=s+1$ and $s\ge4$. One can recover this case from the
+argument above. The remaining target dimension is at most three,
+so the remaining effective source has dimension at most two.
+A nonzero remainder on a line has rank one. On a plane the rank
+bound forces three independent forms, which span the entire space
+of symmetric forms and hence contain a rank-one form. Both cases
+contradict maximality. For $k\ge s+2$ the same argument gives
+a quantitative extraction bound without requiring complete
+decomposition. In particular a first rank-one form is forced
+whenever $k<3s/2$.
+
+\subsection{Sharpness for abstract flat maps}
+The equal-dimensional case is part of the classical theory of flat
+forms \cite[Proposition~6]{DajczerTojeiro1992}.
+The positive semidefinite fourth-order tensor of a flat map is also
+the middle catalecticant of a quartic. For the moment problem in
+this setting see Blekherman \cite{Blekherman}. Related low-rank
+results on completely symmetric states appear in
+\cite[Lemma~23 and Theorem~24]{ChenEtAl}. The four-dimensional
+rank-six example of Zafindratafa, recalled by Morvan
+\cite[Section~5.2.1]{Morvan}, already implies sharpness by direct
+sums. We give a self-contained realization to specify precisely
+which hypotheses admit equality.
+
+For $\epsilon\in\{\pm1\}^3$ let $v_\epsilon=(1,\epsilon_1,\epsilon_2,
+\epsilon_3)^{\mathsf T}$, $P_\epsilon=v_\epsilon v_\epsilon^{\mathsf T}$,
+and $\chi_\epsilon=\epsilon_1\epsilon_2\epsilon_3$. The only relation
+up to scale is $\sum_\epsilon\chi_\epsilon P_\epsilon=0$, since the
+entries give the seven distinct characters of degree at most two.
+Write $+$ for the all-positive triple and consider
+\[
+ T=\sum_{\epsilon\ne+}P_\epsilon\otimes P_\epsilon
+                  -\tfrac17 P_+\otimes P_+ .
+\]
+Here $P\otimes P$ denotes the operator $A\mapsto\tr(PA)P$.
+With $A$ the matrix of the other seven vectorized $P_\epsilon$ and
+$u=(\chi_\epsilon)_{\epsilon\ne+}$, this reads
+$T=A(I-uu^{\mathsf T}/7)A^{\mathsf T}$. It is positive semidefinite,
+fully symmetric and of rank six. Its image $A(u^\perp)$ contains
+none of the eight projectors up to scale. Every matrix in the image
+has constant diagonal, so any nonzero symmetric rank-one matrix
+in it would have to be a multiple of one of these eight matrices.
+Factor $T=\sum_{j=1}^6B_j\otimes B_j$. Contraction gives
+$\sum_jB_j^2=4(8I-8P_+/7)\succ0$, proving triviality of the
+common kernel. The $B_j$ define the required flat map. Orthogonal
+direct sums preserve these properties. The extra metric identities
+used below need not hold for this example.
+
+\section{Completion from the residual tensor}\label{sec:residual}
+Fix an odd $q\ge3$ and set $d=d_q$. Let $n=D_q-k$
+and choose representatives $v_i\in\R^d$ of squared norm $q$, so
+$v_i^{\mathsf T}v_j=\pm1$ for $i\ne j$. Write
+$P_i=v_iv_i^{\mathsf T}$. Since $d<q^2$, the form
+$g(A,C)=\tr(AC)-\tr(A)\tr(C)/q^2$ is positive definite on $\Sym_d$.
+We have $g(P_i,P_j)=(q^2-1)\delta_{ij}$. Put
+\[
+ \B=\spn\{P_i:1\le i\le n\}^{\perp_g},\qquad
+ \dim\B=k .
+\]
+A line can be added exactly when $\B$ contains a rank-one matrix.
+Indeed, after rescaling such a matrix to $yy^{\mathsf T}$ with
+$\|y\|^2=q$, we obtain $(v_i^{\mathsf T}y)^2=1$ for all $i$.
+Conversely these equations give $yy^{\mathsf T}\in\B$.
+Projectively this asks whether $\mathbb P(\B)$ meets the real
+quadratic Veronese variety.
+
+\begin{lemma}[Residual tensor]\label{lem:tensor}
+Choose a $g$-orthonormal basis $B_1,\ldots,B_k$ of $\B$.
+For $A\in\Sym_d$ put $\Phi(A)=\sum_j\tr(B_j A)B_j$ and $R=\Phi(I_d)$.
+Then $\sum_j B_j\otimes B_j$ is fully symmetric and
+\begin{align}
+ \Phi(A)&=A+\tfrac12\tr(A)I_d-\tfrac1{q^2-1}\sum_i\tr(P_iA)P_i
+          =\sum_jB_j A B_j, \label{eq:tensor}\\
+ R&=\tfrac{q^2}2 I_d-\tfrac q{q^2-1}\sum_iP_i=\sum_jB_j^2,\notag\\
+ \tr R&=q^2c,\quad \tr(R^2)=q^2c(1+c),\qquad c=k/(q^2-1). \label{eq:traces}
+\end{align}
+For symmetric $A,C$ one has
+\[
+ \tr\Phi(A)=\tr(AR),\qquad
+ g(\Phi(A),\Phi(C))=\tr(A\Phi(C)).
+\]
+\end{lemma}
+\begin{proof}
+The operator representing $g$ in the Frobenius metric has inverse
+$A\mapsto A+\tr(A)I_d/(q^2-d)$. Its tensor is the sum of the squares
+of the members of a $g$-orthonormal basis. Use the $B_j$ together
+with the $P_i/\sqrt{q^2-1}$. As $q^2-d=2$, the inverse has tensor
+\[
+ \tfrac12(\delta_{ij}\delta_{hl}+\delta_{ih}\delta_{jl}
+                       +\delta_{il}\delta_{jh}).
+\]
+Subtracting $(q^2-1)^{-1}\sum_i v_i^{\otimes4}$ preserves full symmetry,
+so exchanging the middle indices proves the second expression in
+\eqref{eq:tensor}. The two pairing formulas follow by expansion.
+Writing $t_j=\tr B_j$ gives $R=\sum_jt_jB_j=\sum_jB_j^2$.
+Thus $\tr R=\sum_jt_j^2=k+\tr R/q^2$, and
+$g(R,R)=\sum_jt_j^2=\tr R$. This proves \eqref{eq:traces}.
+\end{proof}
+
+\begin{proposition}[Integer obstruction]\label{prop:integer}
+If $k>0$ and the system admits no additional line of the given
+angle in $\R^d$, then
+\begin{equation}\label{eq:integral}
+ \left\lceil\frac{q^2k}{q^2-1+k}\right\rceil
+ \le \rank R\le\left\lfloor\frac{2k}{3}\right\rfloor .
+\end{equation}
+In particular $k\ge(q^2+3)/2+\mathbf{1}_{3\nmid q}$.
+\end{proposition}
+\begin{proof}
+Put $W=\im R$ and $s=\dim W$. The lower bound follows from
+$(\tr R)^2\le s\tr(R^2)$. Since $R=\sum_j B_j^2$, each $B_j$
+vanishes on $W^\perp$ and preserves $W$. The map
+\[
+ \beta:W\times W\to\R^k,\qquad
+ \beta(x,y)=(x^{\mathsf T}B_jy)_{j=1}^k
+\]
+is flat by Lemma~\ref{lem:tensor}. Its values span $\R^k$ by
+independence of the $B_j$, and its common kernel is zero.
+A rank-one coefficient form on $W$ would have rank one on $\R^d$
+and would supply another line. Corollary~\ref{cor:flat} now gives $k\ge3s/2$.
+
+Ignoring rounding gives $k\ge q^2/2+1$, so $k\ge k_*=(q^2+3)/2$
+by integrality. If $3\nmid q$ then $k_*\equiv2\pmod3$, so
+$2k_*/3$ has fractional part $1/3$. Yet
+\[
+ \frac{2k_*}{3}-\frac{q^2k_*}{q^2-1+k_*}
+ =\frac{k_*}{3(q^2-1+k_*)}<\frac13 .
+\]
+Thus no integer satisfies \eqref{eq:integral} at $k=k_*$ in
+this case, giving the extra unit in the lower bound.
+\end{proof}
+
+\begin{lemma}[Uniqueness for small deficiencies]\label{lem:smallunique}
+A completion in $\R^{d_q}$ is unique whenever $k\le q^2-2$.
+\end{lemma}
+\begin{proof}
+Suppose one completion exists. The matrices of its $k$ added lines
+form a basis of $\B$. If a nonzero linear combination uses exactly
+$l$ members, it is $YCY^{\mathsf T}$ for the corresponding $l$
+columns of squared norm $q$ and a nonsingular diagonal $C$. The
+rank inequality for a product and the two Gram traces give
+\[
+ \rank(YCY^{\mathsf T})\ge2\rank Y-l
+ \ge\frac{2q^2l}{q^2+l-1}-l.
+\]
+For $2\le l\le q^2-2$ the last expression exceeds one by
+$(l-1)(q^2-l-1)/(q^2+l-1)$. Hence the only rank-one directions
+in $\B$ give exactly the added lines.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:completion} in the first range]
+Assume $0\le k\le(q^2+1)/2+\mathbf{1}_{3\nmid q}$.
+Extend until no further line can be added. The deficiency decreases
+at each step and remains nonnegative. Proposition~\ref{prop:integer}
+rules out a positive final deficiency. Apply Lemma~\ref{lem:smallunique},
+since $(q^2+3)/2\le q^2-2$ for $q\ge3$.
+\end{proof}
+
+\section{A larger completion range}\label{sec:refine}
+
+\begin{theorem}\label{thm:refine}
+Let $q\ge101$ be odd and $d=d_q$.
+Every system of $D_q-k$ equiangular lines of common cosine $1/q$
+in $\R^d$ with $0\le k\le 0.503q^2$ has a unique completion
+in $\R^d$.
+\end{theorem}
+
+Suppose that $k>0$ and no further line can be added. We use the
+notation of Lemma~\ref{lem:tensor}, with $R=\Phi(I_d)$,
+$W=\im R$, $s=\dim W$ and $c=k/(q^2-1)$. The flat map
+$\beta(x,y)=(x^{\mathsf T}B_i y)_{i=1}^k$ on $W$ has trivial
+common kernel and no rank-one coefficient form. Lemma~\ref{lem:pair}
+gives $r=k-3s/2\ge0$. When $k$ is close to $q^2/2$, the trace
+identities force $R$ to be close to $3I_W/2$ in Frobenius norm.
+We will find two subspaces on which the mean eigenvalues of the
+compressions of $R$ are too small for this to hold.
+
+\subsection{A chain of subspaces}
+
+For $V\subseteq W$ write
+\[
+ V^\circ=\{y\in W:\beta(V,y)=0\},\qquad
+ T_V=(V^\circ)^\perp,\qquad t(V)=\dim T_V.
+\]
+Here and below $\perp$ denotes Euclidean orthogonality.
+By flatness $\mathcal F(V)\perp\mathcal F(V^\circ)$, so every
+coefficient form $B_e$ with $e\in\mathcal F(V)$ is supported on
+$T_V$. We also have
+\begin{equation}\label{eq:ref-regular}
+ \dim\mathcal F(V)\ge t(V).
+\end{equation}
+The claim is immediate for $V=0$. Otherwise take $x\in V$ for
+which $J_x=\beta(x,\cdot)$ has maximum rank. For each $y\in V$,
+$J_y(\ker J_x)\subseteq\im J_x$. To see this, choose bases in
+which $J_x$ has just one nonzero block, an invertible leading
+block. In the minors of $J_x+zJ_y$ bordering this block, the
+linear coefficient of $z$ vanishes, so the opposite block of $J_y$
+is zero. Flatness also gives $J_y(\ker J_x)\perp\im J_x$.
+Thus $\ker J_x=V^\circ$, proving~\eqref{eq:ref-regular}.
+
+\begin{lemma}\label{lem:ref-chain}
+For every integer $v\ge1$ with $4v+4r\le s$, there are
+$v$-dimensional subspaces $V,U$ of $W$ with
+\[
+ \beta(V,U)=0,\qquad t(V),t(U)\le 3v+4r .
+\]
+\end{lemma}
+\begin{proof}
+Call $A$ closed if $A^{\circ\circ}=A$. The operation $\circ$
+reverses inclusions and satisfies $A^{\circ\circ\circ}=A^\circ$
+since $A\subseteq A^{\circ\circ}$. Take a maximal chain of
+closed subspaces from $0$ to $W$. For consecutive terms
+$A\subsetneq A'$ put
+\[
+ u=\dim A,\quad t=t(A),\quad
+ a'=\dim A'-u,\quad b'=t(A')-t.
+\]
+Choose complements $A'=A\oplus L$ and
+$A^\circ=(A')^\circ\oplus H$. Both $L$ and $H$ are nonzero.
+If $\beta(x,y)=0$ for nonzero $x\in L$, $y\in H$, then
+$(A+\R x)^{\circ\circ}$ lies strictly between $A$ and $A'$.
+Indeed it contains $x$ and its annihilator contains
+$y\notin (A')^\circ$. This contradicts maximality.
+
+The spaces $\mathcal F(A)$, $\spn\beta(L,H)$ and
+$\mathcal F((A')^\circ)$ are pairwise orthogonal. The middle
+space lies in both $\mathcal F(A')$ and $\mathcal F(A^\circ)$.
+For the last space apply Lemma~\ref{lem:pair} to $(A')^\circ$
+and a complement of $A'$ in $W$. The pair is nondegenerate by
+closedness of $A'$. Using~\eqref{eq:ref-regular} for the first
+space and the dimension bound in Lemma~\ref{lem:pair} for the
+middle one gives
+\[
+ k\ge t+(a'+b'-1)+\tfrac34(2s-u-a'-t-b').
+\]
+Consequently $t(A')\le3u+4r+4-a'$. Choose the consecutive terms
+with $u<v\le u+a'$. Then $t(A')\le3v+4r$, and we can choose a
+$v$-dimensional $V$ between $A$ and $A'$. Applying $\circ$ and
+reversing the chain gives another maximal chain. It contains
+$(A')^\circ$ of dimension at least $s-3v-4r\ge v$, so the same
+construction gives $U\subseteq(A')^\circ$ as required.
+\end{proof}
+
+\subsection{Trace estimates on the two subspaces}
+
+\begin{proof}[Proof of Theorem~\ref{thm:refine}]
+Continue under the assumption that $k>0$ and the system admits
+no further line. All operators below act on $W$, with identity
+$I$ and orthogonal projections $P_A$ onto subspaces $A$. Set
+\[
+ u=r/q^2,\qquad Z=R-\tfrac32 I,\qquad e=\norm{Z}_F^2/q^2 .
+\]
+By Lemma~\ref{lem:tensor}, $q^2c/(1+c)\le s\le2k/3$, so
+$k\ge q^2/2+1$. As $q^2\ge10^4$, the two trace identities give
+\begin{equation}\label{eq:ref-upper}
+ \tfrac13\le s/q^2\le0.336,\qquad
+ e=c\bigl(c-\tfrac12-\tfrac{3}{2q^2}\bigr)-\tfrac32 u
+ \le0.00151-1.5u .
+\end{equation}
+For the last inequality substitute $c\le0.503q^2/(q^2-1)$ into
+the increasing quadratic. Put
+\[
+ v=\lceil q^2/125\rceil,\qquad x=v/q^2,\qquad d_*=3x+4u .
+\]
+Then $0.008\le x\le0.0081$, $0\le u\le0.00101$ and
+$d_*\le0.0284$. In particular $4v+4r<s$, so we can take $V,U$
+from Lemma~\ref{lem:ref-chain}.
+
+\smallskip
+\noindent\textit{A single compression.}
+Write $w_V=\tr(P_V R)$ and similarly for $U$. We claim that
+\begin{equation}\label{eq:ref-compression}
+ \frac{w_V}{v}\le 1+\sqrt{\frac{d_*(d_*-x)}{0.664x}}
+ \le 1.271+57u ,
+\end{equation}
+and the same holds for $U$. Set $T=T_V$, $t=\dim T$,
+$N=\Phi(P_T)$ and $X=\tr N=\tr(P_T R)$. By
+\eqref{eq:ref-regular}, an orthogonal change of the coefficient
+basis makes at least $t$ of the $B_i$ supported on $T$.
+Each has squared Frobenius norm at least one. Hence
+\[
+ A=\tr(P_T N)-t=\sum_i\norm{P_TB_iP_T}_F^2-t\ge0 .
+\]
+Also $X-t\le t/2+q\sqrt{te}$ by Cauchy--Schwarz. Thus
+\[
+ 0\le h=\frac{X-t}{s-t}
+ \le\frac{0.0284/2+\sqrt{0.0284\cdot0.00151}}{1/3-0.0284}
+ <0.07 .
+\]
+Put $D=N-P_T-h(I-P_T)$ and $L=t/\sqrt{q^2-s+t}$.
+Lemma~\ref{lem:tensor} yields $\norm N_F^2=\tr(P_TN)+X^2/q^2$,
+whence
+\begin{align*}
+ \tr(P_TD)&=A,\\
+ \norm D_F^2&=X^2/q^2-(X-t)^2/(s-t)-(1-2h)A
+ \le L^2-(1-2h)A .
+\end{align*}
+The last bound maximizes the quadratic in $X$. For $z\in V$,
+each $B_i z$ lies in $T$, giving $Nz=Rz$. We do not need
+$V\subseteq T$. In particular $w_V-v\le\sqrt v L$, which
+proves the first bound in~\eqref{eq:ref-compression} if $t<2v$
+since $4x^2\le d_*(d_*-x)$.
+
+For $t\ge2v$ let $a_0=v/t$, $B=v-v^2/t$ and
+$z=v-\tr(P_VP_T)\ge0$. Pairing $D$ with $P_V-a_0P_T$ gives
+\begin{align*}
+ w_V-v
+ &\le -(1-h)z+a_0 A
+ +\sqrt{B+2a_0z}\sqrt{L^2-(1-2h)A}\\
+ &\le \sqrt B L+
+ \left(\frac{a_0 L}{\sqrt B}-1+h\right)z
+ +\left(a_0-\frac{(1-2h)\sqrt B}{2L}\right)A
+ \le \sqrt B L .
+\end{align*}
+The second step uses the arithmetic--geometric mean inequality.
+Both coefficients in parentheses are negative since $a_0\le1/2$,
+$B\ge0.004q^2$ and $L\le0.035q$. As
+$\sqrt B L=\sqrt{vt(t-v)/(q^2-s+t)}$, this proves the first
+bound in~\eqref{eq:ref-compression}. The second follows from
+\[
+ \sqrt{(3x+4u)(2x+4u)}\le\sqrt6\,x+10u/\sqrt6
+\]
+and the stated bounds on $x$.
+
+\smallskip
+\noindent\textit{Combining the compressions.}
+Set $M_V=\Phi(P_V)$, $M_U=\Phi(P_U)$ and
+\[
+ Y=P_V+P_U-M_V-M_U,\qquad w=\frac{w_V+w_U}{2v},\qquad
+ \theta=\frac{\tr(P_VP_U)}{q^2},\qquad \gamma=\frac{x}{d_*}-3x .
+\]
+Since $\Phi$ is self-adjoint in the Frobenius inner product and
+$\Phi(R)=(1+c)R$ by $g$-orthonormality, we have
+$\ip{M_V}{Z}_F=(c-1/2)w_V\ge0$. Thus
+\[
+ -\ip{Y}{Z}_F/q^2\ge2x(1.5-w).
+\]
+The operator $M_V=\sum_i B_iP_VB_i$ is supported on $T_V$, so
+$\norm{M_V}_F^2\ge w_V^2/(q^2d_*)$. Lemma~\ref{lem:tensor} gives
+\[
+ \norm{P_V-M_V}_F^2=v-\norm{M_V}_F^2+2w_V^2/q^2 .
+\]
+The corresponding formulas hold for $U$. Since $\beta(V,U)=0$,
+$M_VP_U=M_UP_V=0$. Expanding
+$g(M_V,M_U)=\tr(P_VM_U)=0$ gives
+$\ip{M_V}{M_U}_F=w_Vw_U/q^2$. Consequently
+\[
+ \norm Y_F^2\le2v+2q^2\theta-
+ (1/d_*-3)(w_V^2+w_U^2)/q^2
+ \le2q^2x(1-\gamma w^2)+2q^2\theta .
+\]
+We also have $P_VRP_U=0$ because $R=\sum_i(\tr B_i)B_i$.
+For $\alpha=2/5$ it follows that
+\[
+ \norm{Z+\alpha Y}_F^2/q^2
+ \ge \norm{P_V(Z+\alpha Y)P_U}_F^2/q^2
+ =(1.5-2\alpha)^2\theta .
+\]
+Expanding the left side and using $(1.5-2\alpha)^2>2\alpha^2$
+eliminates the overlap term and yields
+\[
+ e\ge 2x\alpha\bigl(3-2w-\alpha+\alpha\gamma w^2\bigr).
+\]
+Now $1/3\ge\gamma\ge1/3-4u/(9x)-3x\ge0.309-56u>0$.
+The expression in parentheses decreases on
+$0\le w\le1.271+57u$. Substitution of this upper endpoint gives
+\[
+ e\ge0.0064\bigl(0.058-114u+0.4(0.309-56u)(1.271)^2\bigr)
+ >0.00164-0.97u .
+\]
+Here the parenthesis is positive throughout $0\le u\le0.00101$.
+This contradicts~\eqref{eq:ref-upper}. We can therefore add a
+line whenever $k>0$ and repeat until $k=0$. The preceding
+uniqueness argument applies since $k\le q^2-2$.
+\end{proof}
+
+\section{Uniqueness at larger deficiencies}\label{sec:unique}
+
+\begin{theorem}\label{thm:unique}
+Let $q\ge11$ be odd, $b=q^2-1$, $d=q^2-2$ and
+$k_0=(q-1)b$. Let $u_1,\ldots,u_\ell$ be unit representatives
+of equiangular lines in $\R^d$ with common cosine $1/q$.
+Suppose $y$ is a unit vector on none of these lines and
+$yy^{\mathsf T}$ belongs to the span of the projectors
+$Y_i=u_iu_i^{\mathsf T}$. Then
+\[
+ k=\#\{i:|\ip{u_i}{y}|\ne 1/q\}\ge k_0.
+\]
+At equality exactly $p_0=q(q-1)$ of these $k_0$ exceptional
+lines have absolute inner product $\sqrt{q+1}/q$ with $y$.
+Oriented towards $y$, their representatives have pairwise inner
+product $1/q$ and their sum is a positive multiple of $y$.
+The other $k_0-p_0$ exceptional lines are orthogonal to $y$.
+\end{theorem}
+
+\begin{proof}
+Write $a_i=\ip{u_i}{y}$ and $c_i=(q^2a_i^2-1)/b$. The projectors
+are $g$-orthogonal of squared $g$-norm $b/q^2$, so expansion,
+trace and squared norm give
+\begin{equation}\label{eq:ref-expansion}
+ yy^{\mathsf T}=\sum_i c_iY_i,\qquad
+ \sum_i c_i=1,\qquad \sum_i c_i^2=1 .
+\end{equation}
+Assume $k\le k_0$ and discard the zero coefficients. We first
+show $|a_i|<2/3$ on this support.
+
+Use Lemma~\ref{lem:tensor} for the remaining $k$ projectors,
+with the representatives scaled by $\sqrt q$. Let $B_j$ be the
+residual basis, $\tau=(\tr B_j)_j$ and
+$\beta(v,w)=(v^{\mathsf T}B_jw)_j$ on $\R^d$.
+By $g$-orthogonality $\beta(y,y)=\beta(u_i,u_i)=\tau/q^2$.
+Fix $i$, orient $u_i$ so that $a_i\ge0$, and write $v=y-u_i$,
+$w=1-a_i>0$. Flatness gives
+$\norm{\beta(y,u_i)}^2=\norm{\tau/q^2}^2$, so expansion of
+$\beta(v,v)=2(\tau/q^2-\beta(y,u_i))$ yields
+\[
+ \norm{\beta(v,v)}^2=4\ip{\tau}{\beta(v,v)}/q^2 .
+\]
+As $\norm v^2=2w$, the residual tensor identity now reads
+\begin{align*}
+ 0\le \frac b{q^2}\norm{\beta(v,v)}^2
+ &=\frac{6bw^2}{q^2}-\sum_j\ip{u_j}{v}^4\\
+ &=\frac4{q^2}\left(bw-\sum_j\ip{u_j}{v}^2\right).
+\end{align*}
+By Cauchy--Schwarz the sum of squares is at most
+$w\sqrt{6bk/q^2}$. Thus $w\ge\tfrac23(1-\sqrt{6k/(bq^2)})>1/6$.
+Rearranging the same identity and using $t-q^2t^2/4\le1/q^2$ gives
+\[
+ w-\tfrac32w^2
+ =b^{-1}\sum_j\bigl(\ip{u_j}{v}^2-\tfrac{q^2}4\ip{u_j}{v}^4\bigr)
+ \le k/(bq^2)\le10/121<1/8 .
+\]
+The left side is at least $1/8$ on $[1/6,1/3]$, proving
+$w>1/3$. Hence $c_*=\max_i c_i<4/9$.
+
+Let $P,N$ be the positive and negative supports of $(c_i)$ and
+put $p=|P|$,
+\[
+ M=\sum_{i\in P}c_i,\qquad T=\sum_{i\in P}c_i^2,\qquad
+ U=\frac{q^2}b\sum_{i\in N}a_i^2 .
+\]
+Since $|c_i|=(1-q^2a_i^2)/b\le1/b$ on $N$,
+\begin{equation}\label{eq:ref-mass}
+ M=1+(k-p)/b-U,\qquad
+ T\le1-(M-1-U)/b .
+\end{equation}
+Indeed $b\sum_{i\in N}c_i^2=\sum_{i\in N}|c_i|(1-q^2a_i^2)
+\ge M-1-U$.
+
+Set $a=1-1/q$ and $f(t)=t/(1-at)$. We claim
+\begin{equation}\label{eq:ref-perron}
+ q\le\sum_{i\in P}f(c_i).
+\end{equation}
+By~\eqref{eq:ref-expansion},
+$\sum_{i\in P}c_iY_i\succeq yy^{\mathsf T}$. The Gram matrix
+of the columns $\sqrt{c_i}u_i$ for $i\in P$ therefore has largest
+eigenvalue at least one. For a corresponding eigenvector $z$,
+taking absolute values off the diagonal and applying
+Cauchy--Schwarz gives
+\[
+ \sum_{i\in P}(1-ac_i)z_i^2
+ \le q^{-1}\left(\sum_{i\in P}\sqrt{c_i}|z_i|\right)^2
+ \le q^{-1}\sum_{i\in P}f(c_i)\sum_{i\in P}(1-ac_i)z_i^2 .
+\]
+The sum on the left is positive, proving~\eqref{eq:ref-perron}.
+
+Set $c_0=q/b$, $M_0=p_0c_0$, $T_0=p_0c_0^2$ and
+$\delta=M_0-M$. Direct substitution gives
+\[
+ p_0 f(c_0)=q,\qquad M_0=1+(k_0-p_0)/b,\qquad
+ T_0=1-(M_0-1)/b .
+\]
+Thus~\eqref{eq:ref-mass} gives $p-p_0\le b(\delta-U)$ and
+$T-T_0\le(\delta+U)/b$. For $A=(q+1)/(q-1)$ it follows that
+\[
+ 0\le S=\sum_{i\in P}(c_i-c_0)^2
+ =T-T_0+2c_0\delta+c_0^2(p-p_0)\le A\delta-U .
+\]
+In particular $\delta\ge0$. Sum the identity
+\[
+ (1-ac_0)^2(f(t)-f(c_0))
+ =(t-c_0)+a(t-c_0)^2+\frac{a^2t}{1-at}(t-c_0)^2
+\]
+over $t=c_i$ for $i\in P$. The terms involving $p-p_0$
+cancel on comparing with $p_0f(c_0)$. Using~\eqref{eq:ref-perron}
+and $a(1+A)=2$, we obtain
+\begin{align*}
+ 0&\le(1-ac_0)^2\left(\sum_{i\in P} f(c_i)-q\right)\\
+ &\le-\delta+a(T-T_0+2c_0\delta)+\frac{a^2 c_*}{1-ac_*} S\\
+ &\le\left(-1+\frac{2}{q+1}+\frac{2}{b}
+               +\frac{A a^2c_*}{1-ac_*}\right)\delta
+ \le-\delta/60 .
+\end{align*}
+The last step uses $Aa^2=1-1/q^2$, $c_*<4/9$ and $q\ge11$.
+Hence $\delta=S=U=0$. We have $c_i=c_0$ on $P$, $p=p_0$,
+$a_i=0$ on $N$, and $k=k_0$ by~\eqref{eq:ref-mass}.
+
+Orient the vectors in $P$ so that $a_i=\sqrt{q+1}/q$.
+Applying~\eqref{eq:ref-expansion} to $y$ yields
+\[
+ y=\frac{\sqrt{q+1}}b\sum_{i\in P}u_i,\qquad
+ \sum_{j\in P}\ip{u_i}{u_j}=b/q=1+(p_0-1)/q\quad(i\in P).
+\]
+Every off-diagonal inner product in these rows is therefore
+positive.
+\end{proof}
+
+\begin{corollary}\label{cor:overlap}
+For odd $q\ge11$, two systems of $D_q$ lines of common cosine
+$1/q$ in the same $\R^{q^2-2}$ coincide if they share more
+than $D_q-k_0$ lines, where $k_0=(q-1)(q^2-1)$.
+Thus a completion, when it exists, is unique for $k<k_0$.
+If distinct systems share exactly $D_q-k_0$ lines, then $q+1$
+is a square and their two sets of unshared lines form the points
+and blocks of a symmetric $2$-$(k_0,q(q-1),q-1)$ design.
+\end{corollary}
+\begin{proof}
+The projectors of the first system form a basis. Apply
+Theorem~\ref{thm:unique} to a unit representative $y$ of a line
+in the second system outside the first. All shared lines have
+absolute inner product $1/q$ with $y$, proving the bound.
+At equality take a shared line with unit representative $u_j$.
+Then $(q-1)\sqrt{q+1}=b/\sqrt{q+1}
+=|\sum_{i\in P}q\ip{u_i}{u_j}|$ is integral, so $q+1$ is a square.
+
+Let $B$ be the incidence matrix between the unshared lines,
+where incidence means absolute inner product $\sqrt{q+1}/q$.
+Every row and column has sum $p_0=q(q-1)$. Both sets of unshared
+projectors are $g$-orthogonal bases of the same complement with
+the same norms. Their change of basis matrix is
+$((q+1)B-J)/b$ by~\eqref{eq:ref-expansion}, with $J$ the all-ones
+matrix. Orthogonality gives $(BB^{\mathsf T})_{ij}
+=(2(q+1)p_0-k_0)/(q+1)^2=q-1$ for $i\ne j$, as required.
+\end{proof}
+
+\subsection{The projective intersection}
+
+The equation for one new line has a useful feature over the complex
+numbers. We use the complex bilinear extension of the real inner
+product in the equations below.
+
+\begin{proposition}\label{prop:real}
+Suppose the $v_i$ span $\R^d$. The projective scheme in
+$\mathbb P^{d-1}_{\mathbb C}$ defined by
+\[
+ q(v_i^{\mathsf T}y)^2=y^{\mathsf T}y\qquad(1\le i\le n)
+\]
+is finite and reduced, and all its points are real. At $d=d_q$
+its quadratic Veronese image is the intersection of the Veronese
+variety with $\mathbb P(\B_{\mathbb C})$.
+For $0\le k\le L_q$ in this dimension the scheme has exactly $k$
+points, and the corresponding matrices form a basis of $\B$.
+\end{proposition}
+\begin{proof}
+Reorder the representatives so that the first $d$ form a basis.
+If $v_1^{\mathsf T}y=0$, the equations imply $v_i^{\mathsf T}y=0$
+for every $i$. This is impossible at a projective point.
+In the affine chart $v_1^{\mathsf T}y=1$ use coordinates
+$t_i=v_i^{\mathsf T}y$ for $2\le i\le d$. Subtracting the first
+equation from the others gives $t_i^2=1$. Hence the coordinate
+ring is a quotient of a finite product of copies of $\mathbb C$
+indexed by real sign vectors. The quotient keeps a subset of these
+points with no multiplicities. The projective interpretation follows
+from $g(P_i,yy^{\mathsf T})=0$.
+
+In the stated range in critical dimension, the span condition is automatic by the absolute
+bound since $k<d_q$. Each point gives a possible new line, and after
+adding it Theorem~\ref{thm:completion} completes the enlarged system.
+Uniqueness identifies every such line with one of the $k$ lines of
+the same completion. Their matrices are $g$-orthogonal and span
+$\B$. At $k=0$ the intersection is empty.
+\end{proof}
+
+\section{Angle rigidity and consequences of completion}\label{sec:rigidity}
+\begin{proposition}[Absolute and relative bounds]\label{prop:gerzon}
+For every $d$ we have $N(d)\le \binom{d+1}{2}$. If $d\alpha^2<1$, then
+\begin{equation}\label{eq:relative}
+ N_\alpha(d)\le \frac{d(1-\alpha^2)}{1-d\alpha^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $n$ unit representatives the rank-one projectors have Frobenius
+Gram matrix $(1-\alpha^2)I+\alpha^2J\succ0$ and are independent.
+For the Gram matrix $M$ of the representatives,
+$n^2=(\tr M)^2\le d\tr M^2=dn(1+(n-1)\alpha^2)$.
+\end{proof}
+
+\begin{lemma}[Angle localization]\label{thm:rigidity}
+If more than $\binom d2$ equiangular lines lie in $\R^d$ with
+$d\ge7$, their span has dimension $d$, and their common cosine
+is $1/q$ with $q$ odd and $q^2=d+2$.
+\end{lemma}
+\begin{proof}
+Proposition~\ref{prop:gerzon} forces the span to be full. We have
+$n>2d$, so the common cosine is positive. Write it as $1/q$.
+By Neumann's argument \cite{LemmensSeidel1973}, the unit Gram
+matrix is $I+S/q$ for an integral Seidel matrix $S$ and $-q$ has
+multiplicity greater than $n/2$. It cannot have a distinct algebraic
+conjugate, and is therefore a rational algebraic integer. If $q$
+were even, $qI+S$ would have rank at least $n-1$ modulo two, which
+is impossible. Thus $q\ge3$ is an odd integer.
+
+Balla's theorem \cite[Theorem~1.2]{Balla2025} gives
+\begin{equation}\label{eq:balla}
+ N_{1/q}(d)\le\max\{D_q,2d\}.
+\end{equation}
+If $q^2\le d+1$, then $D_q\le\binom d2$. If $q^2\ge d+3$,
+the relative bound gives $n\le d(d+2)/3\le\binom d2$.
+Both contradict the size assumption.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:global-gap}]
+Suppose $N(d)<\binom{d+1}{2}$. If $N(d)\le\binom d2$, then the conclusion
+holds since $d\ge7$ and $L_q<d_q$ for all $q\ge3$. Otherwise
+Lemma~\ref{thm:rigidity} forces $d=d_q$ and common cosine $1/q$. A largest system has no extension. By
+Theorem~\ref{thm:completion},
+\[
+ N(d_q)\le D_q-L_q-1
+ \le\frac{d_q^2-5}{2}-\mathbf{1}_{3\nmid q}.
+\]
+\end{proof}
+
+\subsection{Two prescribed inner products}
+Glazyrin and Yu \cite[Section~7, question~2]{GlazyrinYu2018}
+ask whether, in exceptional dimensions $r=q^2-3$, the absence of
+a tight spherical two-distance set forces the maximum down to
+$r(r+1)/2$. Completion gives a partial result for the inner products
+of the tight set.
+
+\begin{corollary}\label{cor:twodist}
+Let $q\ge3$ be odd, $r=q^2-3$ and $0\le k\le L_q$. A set of $r(r+3)/2-k$ unit
+vectors in $\R^r$ with distinct-point inner products in
+$\{1/(q+1),-1/(q-1)\}$ extends uniquely to a set of $r(r+3)/2$
+unit vectors with the same permitted inner products.
+\end{corollary}
+\begin{proof}
+Adjoin a unit vector $e$ orthogonal to $\R^r$ and replace each
+point $z$ by $e/q+\sqrt{1-q^{-2}}\,z$. These points and $e$ give
+$D_q-k$ lines at cosine $1/q$. Apply Theorem~\ref{thm:completion}.
+Orient the added representatives to have inner product $1/q$ with
+$e$ and invert the construction. These operations are inverse with
+the pole $e$ fixed, so uniqueness descends as well.
+\end{proof}
+
+\section{One missing line in a larger space}\label{sec:comparison}
+
+We first treat the case of one missing line with an explicit lower
+threshold on $q$. This argument will also apply at the smaller
+parameters in Table~\ref{tab:intro}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ambient}\textup{(i)}]
+Write
+\[
+ n=D_q-1=\frac{q^2(q^2-3)}2,\qquad
+ c=\frac{q^2-1}{2},\qquad
+ a=1+\frac{n-1}{q^2}=c-\frac1{q^2},\qquad L=qc.
+\]
+Let $G$ be the Gram matrix of representatives of squared norm $q$,
+and let $M=G/q$. Then $\tr M=n$, $\tr M^2=na$. Write $\lambda$
+for the largest eigenvalue of $M$. By Cauchy--Schwarz on the other
+eigenvalues, padded by zeroes to a list of $R_q-1$ terms,
+\begin{equation}\label{eq:hole-coarse}
+ \lambda\le\frac n{R_q}+\sqrt{\frac{R_q-1}{R_q}\left(na-\frac{n^2}{R_q}\right)}
+ \le\frac n{R_q}+\sqrt{n(a-n/R_q)}.
+\end{equation}
+For a unit $\lambda$-eigenvector $x$, Balla's projection inequality
+\cite[Theorem~2.1]{Balla2025} gives
+\[
+ \lambda\left(\frac{\lambda^2}{a}-c\right)x_i^2\ge\lambda-c .
+\]
+Summing and putting $\delta=\lambda-c$ yields
+\begin{equation}\label{eq:hole-proj}
+ \delta\bigl(an-\lambda(\lambda+c)\bigr)\le\lambda c/q^2 .
+\end{equation}
+
+Assume first that $\delta>0$. We prove $\delta<1$ for all $q\ge5$.
+For $q=5,7$ the right side of \eqref{eq:hole-coarse} is less than
+$47$ and $120$, respectively. Indeed $a-n/R_q<6.1$ and $n/R_q<6$ for
+$q=5$, and $a-n/R_q<9.6$ and $n/R_q<15$ for $q=7$.
+Using the respective bounds for $\lambda$ in \eqref{eq:hole-proj}
+gives $\delta<1$ in each case.
+
+For $q\ge9$, $n/R_q\le a<q^2/2$ and $a-n/R_q<2q$ since
+\[
+ 2qR_q-aR_q+n=\frac{13q^4+8q^3+3q^2+8q+2}{2q^2}>0.
+\]
+Hence $\lambda<7q^{5/2}/6$ and $\lambda+c<4q^{5/2}/3$.
+With $a\ge0.49q^2$ and $n\ge0.48q^4$ this gives
+\[
+ \frac{\lambda(\lambda+c)}{an}
+ <\frac{14}{9\cdot0.49\cdot0.48\,q}<\frac34 .
+\]
+Consequently $\delta\le4\lambda c/(q^2an)<1$. For every $q\ge5$,
+substituting $\lambda<c+1$ again in \eqref{eq:hole-proj}, and using
+$an-(c+1)(2c+1)=(q^2-6)(q^4-1)/4$, gives
+\[
+ \delta\le\frac{c(c+1)}{q^2(an-(c+1)(2c+1))}
+          =\frac1{q^2(q^2-6)} .
+\]
+
+Set $B=LG-G^2=q^2M(cI-M)$. If $\delta\le0$ this matrix is positive
+semidefinite. Otherwise the preceding bound and the concavity of
+$q^2\mu(c-\mu)$ for $0\le\mu\le\lambda$ give
+\[
+ B\succeq-\frac{q^2+1}{2(q^2-6)}I\succ-I.
+\]
+In either case $B+I\succ0$. We have $B_{ii}=1$. As $q^2\equiv1\bmod8$,
+$L$ is even and $n$ is odd. The off-diagonal entries of $B$ are
+odd integers, so positivity of the principal minors of order two of
+$B+I$ gives $B_{ij}=\pm1$. Each principal minor of order three is
+$2+2B_{ij}B_{jl}B_{li}>0$. It follows that
+$B=ee^{\mathsf T}$ for a sign vector $e$.
+
+Since $B$ commutes with $G$, the vector $e$ is an eigenvector of
+$G$ with eigenvalue $\eta$ satisfying
+$\eta(L-\eta)=n=q(L-q)$. Thus $\eta=q$ or $L-q$, and the other
+nonzero eigenvalues equal $L$. In the first case their multiplicity
+would be $(qn-q)/L=q^2-2-4/(q^2-1)$, which is not integral.
+Therefore $\eta=L-q$ and the trace gives $\rank G=q^2-2$.
+The bordered Gram matrix
+\[
+ \begin{pmatrix}G&e\\ e^{\mathsf T}&q\end{pmatrix}
+\]
+has zero Schur complement on $\im G$, since
+$e^{\mathsf T}G^\dagger e=n/(L-q)=q$ for the Moore--Penrose inverse
+$G^\dagger$. It is positive semidefinite of the same rank. This gives
+the added line in the original span, uniquely by
+Lemma~\ref{lem:smallunique}.
+\end{proof}
+
+\section{Span rigidity on the critical interval}\label{sec:span}
+
+We first locate the leading $q^2-2$ eigenvalues of the frame operator.
+A fourth-moment estimate then rules out any remaining positive eigenvalue.
+
+\begin{theorem}\label{thm:span}
+There is an absolute constant $C>0$ with the following property.
+For all sufficiently large odd $q$, every system of $D_q-k$ lines
+with common cosine $1/q$, span dimension at most $2q^2$,
+and $0\le k\le q^2-Cq$ has span dimension $d_q=q^2-2$.
+\end{theorem}
+
+In particular, this applies throughout $[d_q,R_q]$, since
+$R_q=(q+2)^2-3\le2q^2$ for $q\ge5$.
+
+\begin{proof}
+Put $b=q^2-1$, $m=q^2-2$, $a=qb/2$, $n=mb/2-k$ and $B=n+b$.
+If the theorem fails, we can take a sequence with $q\to\infty$,
+$r=m-k$ satisfying $r/q\to\infty$, and span dimension $d\ne m$.
+In fact $d>m$ by Proposition~\ref{prop:gerzon}, since $n>\binom m2$.
+All implicit constants below are absolute. We use $\|\cdot\|$ for the
+operator or Euclidean norm, $\|\cdot\|_{\mathrm F}$ for the Frobenius
+norm and $\|\cdot\|_*$ for the sum of singular values.
+
+\paragraph{The largest eigenvalue.}
+Choose representatives $x_i$ of squared norm $q$ in their span.
+Let $G$ be their Gram matrix and $F=\sum_i x_ix_i^\top$.
+The Gram matrix of the $x_ix_i^\top$ is $bI+\mathbf{1}\mathbf{1}^\top$.
+Its inverse is $b^{-1}(I-\mathbf{1}\mathbf{1}^\top/B)$, so for real $c_i$
+and symmetric $X$ we have
+\begin{equation}\label{eq:sp-bessel}
+ \left\|\sum_i c_i x_ix_i^\top\right\|_{\mathrm F}^2
+ =b\sum_i c_i^2+\left(\sum_i c_i\right)^2,\qquad
+ \sum_i(x_i^\top Xx_i)^2
+ \le b\|X\|_{\mathrm F}^2+\frac{(\tr(FX))^2}{B}.
+\end{equation}
+The inequality follows by orthogonal projection, as in Balla's
+method~\cite{Balla2025}. Since $\tr F=nq$ and $\tr(F^2)=nB$,
+the largest eigenvalue $\lambda$ is at most $\sqrt{nB}$.
+Cauchy--Schwarz on the remaining $d-1$ eigenvalues gives
+\[
+ 1-\frac{\lambda^2}{nB}
+ \ge\frac{(nq-\lambda)^2}{(d-1)nB}
+ \ge\frac12-o(1),
+\]
+since $d\le2q^2$ and $B/n=1+O(1/q^2)$. For a unit eigenvector $v$, substitute
+$X=(x_i v^\top+v x_i^\top)/2$ in \eqref{eq:sp-bessel}.
+The left side is $\lambda+b(x_i^\top v)^2$. Averaging over $i$ gives
+\[
+ f(\lambda)\le0,\qquad
+ f(t)=t-a+\left(\frac b2-\frac{t^2}{B}\right)\frac tn .
+\]
+Thus $(1/2-o(1))\lambda\le a$, so $\lambda=O(a)$.
+On $[0,\max\{a,\lambda\}]$ we now have $f'\ge1-O(1/q^2)\ge1/2$.
+As $f(a)=-abk/(2nB)$, this gives
+\[
+ F\preceq\ell I,\qquad \ell=a+\frac{abk}{nB}=a+O(q^{-1}).
+\]
+
+\paragraph{Locating the first $m$ eigenvalues.}
+Write $\lambda_1\ge\cdots\ge\lambda_d$ for the eigenvalues of $F$
+and $s_j=1-\lambda_j/\ell$. The two trace identities give
+\[
+ \sum_j s_j(1-s_j)=\frac{n(q\ell-B)}{\ell^2}=O(1),\qquad
+ \sum_j s_j^2\ge d-m,\qquad
+ \sum_{j>m}(1-s_j)\le\sum_{j\le m}s_j^2.
+\]
+Indeed $d-2nq/\ell+nB/\ell^2$ is increasing for $\ell\ge a$
+and at $a$ equals $d-m+4k/(q^2b)+4k^2/(q^2b^2)$.
+The last inequality follows from $1-s_j\le1-s_j^2$.
+
+Split $x_i=y_i\oplus u_i$ along an orthonormal eigenbasis of $F$,
+initially with $y_i$ in the first $m-1$ directions. Write $F_0,F_1$
+for the two frame operators, $G_0,Z$ for the Gram matrices,
+$p_i=Z_{ii}$ and $C_0$ for the matrix with columns $u_i\otimes y_i$.
+Thus $G_0 Z=0$. With $\circ$ denoting entrywise multiplication,
+\begin{align}
+ \left\|C_0 C_0^\top-F_1\otimes F_0/n\right\|_{\mathrm F}^2
+ &\le b\|p\|^2,\label{eq:sp-mix}\\
+ G_0^{\circ2}&=bI+\mathbf{1}\mathbf{1}^\top-2C_0^\top C_0-Z^{\circ2}.
+ \label{eq:sp-sq}
+\end{align}
+For \eqref{eq:sp-mix}, apply \eqref{eq:sp-bessel} with
+$c_i=(u_i)_h(u_i)_l-(F_1)_{hl}/n$, compress to the first block
+and sum over $h,l$. Subtracting the mean decreases the sum of squares.
+Equation~\eqref{eq:sp-sq} follows from $C_0^\top C_0=G_0\circ Z$.
+
+We have $\tr Z=O(q^3)$. If $s_m\ge1/2$, use
+$1-s_j\le2s_j(1-s_j)$ for $j\ge m$. Otherwise use the tail bound above
+and $s_j^2\le s_j(1-s_j)$ for $j\le m$. Hence only $O(1)$ directions
+in the second block have eigenvalue above $\ell/2$. Applying
+\eqref{eq:sp-bessel} to their orthogonal projector bounds the sum of
+fourth powers of the projected lengths by $O(q^2)$. On the other
+directions the squared projected length of each $x_i$ is at most
+$2(q\ell-B)/\ell=O(1/q)$, since $x_i^\top Fx_i=B$.
+Thus $\|p\|^2=O(q^2)$.
+
+The nullity of \eqref{eq:sp-sq} is at least $n-\binom m2=r$.
+Since $2\ell^2/(bn)=1+O(1/q^2)$, either $s_m=O(1/q^2)$ or
+$2\|F_1\otimes F_0\|/(bn)\le1-s_m/2$.
+In the latter case $2C_0^\top C_0/b$ has at most $O(s_m^{-2})$
+eigenvalues above $1-s_m/4$, by applying \eqref{eq:sp-mix} on the
+corresponding eigenspace of $C_0 C_0^\top$.
+Also $Z^{\circ2}/b$ is positive semidefinite with trace $O(1)$,
+so at most $O(s_m^{-1})$ of its eigenvalues are at least $s_m/4$.
+On the common orthogonal complement of the two exceptional subspaces
+the right side of \eqref{eq:sp-sq} is positive definite. This proves
+$s_m=O(r^{-1/2})$.
+
+\paragraph{Compression to $m$ dimensions.}
+From now on use the same notation for the split after the first $m$
+directions. Put $z=\tr Z>0$ and $D=q(aI-F_0)/b$. The tail bound gives
+$z/\ell\le\sum_{j\le m}s_j^2=O(r^{-1/2})$. Since $\|F_1\|\le z=o(a)$,
+we have $(\ell-z)p_i\le q\ell-B$. Consequently
+\begin{equation}\label{eq:sp-scale}
+ \max_i p_i=O(1/q),\quad \|p\|^2=O(z/q),\quad
+ \|D\|=O(q^2/\sqrt r),\quad \|D\|_{\mathrm F}^2=O(q^2+qz).
+\end{equation}
+The last estimate follows by expanding
+$\tr((aI-F_0)^2)=bk+k^2+2az-\tr(F_1^2)$.
+
+Write $Y_i=y_i y_i^\top$, $Yc=\sum_i c_iY_i$ and $P_y=Yp$.
+In the positive definite inner product
+$g(X,X')=\tr(XX')-\tr X\tr X'/q^2$ on $\Sym_m$, the $Y_i$ have Gram matrix
+\[
+ M=bI+L-H,\qquad
+ L=\frac{\mathbf1p^\top+p\mathbf1^\top}{q},\qquad
+ H=2C_0^\top C_0+Z^{\circ2}+pp^\top/q^2.
+\]
+Here $\|L\|\le2\sqrt n\|p\|/q=o(b)$, and \eqref{eq:sp-mix} gives
+$\|H\|\le2\ell z/n+2\sqrt b\|p\|+(1+1/q^2)\|p\|^2=o(b)$.
+Thus $M\succeq bI/2$. Expanding its inverse gives
+\begin{equation}\label{eq:sp-inv}
+ M^{-1}-b^{-1}I=-L/b^2+E,\qquad
+ 0\preceq E=\frac{H+(L-H)M^{-1}(L-H)}{b^2}
+ \preceq\frac{2H}{b^2}+\frac{4L^2}{b^3},
+\end{equation}
+using $(L-H)^2\preceq2L^2+2H^2$ and $H^2\preceq bH/4$.
+
+Choose a $g$-orthonormal basis $B_1,\ldots,B_k$ of the orthogonal
+complement of the $Y_i$. Define
+\[
+ T(X)=X+\tfrac12(\tr X)I-b^{-1}\sum_i\tr(XY_i)Y_i,\qquad
+ \mathcal L(X)=\frac{F_0XP_y+P_yXF_0}{qb^2}.
+\]
+We will use the positive map $\Psi$ given by
+\begin{equation}\label{eq:sp-pos}
+ \Psi(X)=T(X)+\mathcal L(X)
+ =\sum_\nu B_\nu X B_\nu+\sum_{i,l} E_{il}Y_i X Y_l .
+\end{equation}
+Indeed the inverse metric operator $X\mapsto X+(\tr X)I/2$ has
+fully symmetric tensor
+$(\delta_{ij}\delta_{hl}+\delta_{ih}\delta_{jl}+\delta_{il}\delta_{jh})/2$.
+Its expansion in the two orthogonal subspaces is
+$\sum_\nu B_\nu\otimes B_\nu+\sum_{i,l}(M^{-1})_{il}Y_i\otimes Y_l$
+as a tensor of pairs of indices. Subtracting
+$b^{-1}\sum_iY_i\otimes Y_i$ preserves full symmetry. Exchanging the
+middle indices and using \eqref{eq:sp-inv} gives \eqref{eq:sp-pos},
+whose last term is positive on positive semidefinite inputs by
+factorizing $E$.
+
+We will compare the two formulas
+\begin{align}
+ \Psi(I)&=D+P_y/b+\mathcal L(I),\label{eq:sp-I}\\
+ T(D)-(1+k/b)D
+ &=\frac{qz}{2b}I+\frac q{b^2}\sum_i\bigl(ap_i-(Z^2)_{ii}\bigr)Y_i
+ \succeq\frac{qz}{2b}I.\label{eq:sp-D}
+\end{align}
+These follow from $\tr D=(q^2k+qz)/b$,
+$y_i^\top Dy_i=q(k-ap_i+(Z^2)_{ii})/b$ and $\|Z\|\le z<a$.
+
+\paragraph{A large subspace from one representative.}
+Let $W$ have columns $w_i=u_i\otimes x_i$, so $W^\top W=G\circ Z$,
+and let $\Pi$ project onto $(W\mathbf1)^\perp$.
+Define $S(v)e_i=Y_i v$ on the coordinate basis and
+$K(v)=S(v)W^\top\Pi$. For each $j$, set $S_j=S(y_j)$ and choose
+an orthogonal projector $P_j$ of rank $r-3$ whose image is orthogonal to
+\[
+ B_\nu y_j\quad(1\le\nu\le k),\qquad S_j\mathbf1,\qquad
+ S_jp,\qquad S_jW^\top W\mathbf1 .
+\]
+This is possible since $m-k=r$. Write $P=P_j$ temporarily.
+We have $PS_jL=0$ and $PS_jW^\top=PK(y_j)$. By \eqref{eq:sp-inv}
+and $H\preceq2G\circ Z+pp^\top/q^2$,
+\begin{equation}\label{eq:sp-small}
+ 0\preceq qPS_j E S_j^\top P
+ \preceq (4q/b^2)PK(y_j)K(y_j)^\top P.
+\end{equation}
+Put $v_i=2G_{ji}Z_{ji}-Z_{ji}^2$. Using
+$(G_0)_{ji}^2=G_{ji}^2-v_i$ in \eqref{eq:sp-pos} at $X=Y_j$ gives
+\begin{equation}\label{eq:sp-local}
+ PDP=P\left(qS_j E S_j^\top+\tfrac12 qp_j I-(q/b)Yv\right)P.
+\end{equation}
+Whenever $p_j\le4z/n$, we have
+$\sum_i v_i=(Z^2)_{jj}\le zp_j$ by $GZ=Z^2$, and
+$\|v\|^2=O((Z^2)_{jj}+q^2p_j^2)=O(z^2/q^4)$ by \eqref{eq:sp-scale}.
+Thus \eqref{eq:sp-bessel}, compressed to the first block, gives
+\[
+ qp_j\sqrt m+(q/b)\|Yv\|_{\mathrm F}=O(z/q^2),
+\]
+where we used $z=O(q^3)$.
+
+For $z\le q$, choose any such $j$. Put $t_i=(G_0)_{ji}$.
+By \eqref{eq:sp-bessel} and $Zt=0$,
+\begin{align*}
+ \|K(y_j)\|_{\mathrm F}^2
+ &\le\|S_jW^\top\|_{\mathrm F}^2
+ =\sum_h\left\|\sum_i t_i(u_i)_h y_i x_i^\top\right\|_{\mathrm F}^2\\
+ &\le b\sum_i t_i^2p_i+t^\top Zt=O(bz).
+\end{align*}
+Here $|t_i|\le2$ for $i\ne j$ and $|t_j|\le q$.
+Equations~\eqref{eq:sp-small} and \eqref{eq:sp-local} now yield
+$\|PDP\|_*=O(z/q)$, since $\|X\|_*\le\sqrt m\|X\|_{\mathrm F}$.
+
+\paragraph{The fourth moment for $z>q$.}
+For an orthonormal basis $e_h$ of the first block, put
+$K_h=K(e_h)$, $U=\sum_h K_hK_h^\top$ and $V=\sum_h K_h^\top K_h$.
+The preceding calculation with $t_i=y_i^\top v$ gives
+$v^\top Uv=\|K(v)\|_{\mathrm F}^2\le b v^\top P_yv$.
+For any $w$, the coefficients $w_i^\top\Pi w$ sum to zero, so
+\[
+ w^\top Vw=\left\|\sum_i(w_i^\top\Pi w)Y_i\right\|_{\mathrm F}^2
+ \le b\|W^\top\Pi w\|^2 .
+\]
+Both $\|P_y\|_{\mathrm F}^2$ and
+$\|WW^\top\|_{\mathrm F}^2=\tr(Z^2)+b\|p\|^2$ are at most
+$z^2+b\|p\|^2=O(z^2)$. Hence
+$\|U\|_{\mathrm F}+\|V\|_{\mathrm F}=O(bz)$.
+Apply the second part of \eqref{eq:sp-bessel} to each entry of
+$K(v)K(v)^\top$ as a quadratic form in $v$ on the first block.
+Symmetrizing its matrix does not increase its Frobenius norm. Summing gives
+\[
+ \frac1n\sum_j\|K(y_j)K(y_j)^\top\|_{\mathrm F}^2
+ \le\frac bn\sum_{h,l}\|K_h K_l^\top\|_{\mathrm F}^2
+    +\frac{\ell^2}{nB}\|U\|_{\mathrm F}^2
+ =\frac bn\|V\|_{\mathrm F}^2+\frac{\ell^2}{nB}\|U\|_{\mathrm F}^2
+ =O(q^2z^2).
+\]
+The trace term uses
+$0\preceq\sum_{h,l}(F_0)_{hl}K_h K_l^\top\preceq\ell U$.
+By averaging we can choose $j$ with $p_j\le4z/n$ and
+$\|K(y_j)K(y_j)^\top\|_{\mathrm F}=O(qz)$ simultaneously.
+Equations~\eqref{eq:sp-small} and \eqref{eq:sp-local} now give
+$\|PDP\|_{\mathrm F}=O(z/q^2)$.
+
+\paragraph{Comparison of traces.}
+For either norm $\diamond\in\{*,\mathrm F\}$,
+$\|\mathcal L(X)\|_\diamond=O(\|X\|\|P_y\|_\diamond/q^2)$.
+Using $\|P_y\|_*\le qz$ for $z\le q$ and $\|P_y\|_{\mathrm F}=O(z)$
+for $z>q$, the preceding bounds and \eqref{eq:sp-I} give
+\[
+ |\tr(PD)|+\tr(P\Psi(I))+
+ \frac{|\tr(P\mathcal L(D))|}{1+\|D\|}
+ =
+ \begin{cases}
+ O(z/q),&z\le q,\\
+ O(\sqrt r\,z/q^2),&z>q.
+ \end{cases}
+\]
+On the other hand, \eqref{eq:sp-D} and
+$\Psi(D)\preceq\|D\|\Psi(I)$ show that
+\[
+ \frac{(r-3)qz}{2b}
+ \le (1+k/b)|\tr(PD)|+\|D\|\tr(P\Psi(I))
+       +|\tr(P\mathcal L(D))|.
+\]
+If $z\le q$, then $\|D\|\le\|D\|_{\mathrm F}=O(q)$ by
+\eqref{eq:sp-scale}. If $z>q$, use $\|D\|=O(q^2/\sqrt r)$ instead.
+In both cases the right side is $O(z)$, contrary to $r/q\to\infty$.
+\end{proof}
+
+\subsection{From span rigidity to the unrestricted bound}
+\begin{proof}[Proof of Theorem~\ref{thm:ambient}\textup{(ii)}]
+For all sufficiently large $q$, $L_q\le q^2-Cq$ with $C$ as in
+Theorem~\ref{thm:span}. That theorem gives the dimension of the span.
+Apply Theorem~\ref{thm:completion} in this span.
+\end{proof}
+
+\begin{lemma}\label{lem:anginterval}
+Let $q\ge19$ be odd. If $d_q\le d\le R_q$ and a system in $\R^d$
+has $n\ge D_q-L_q$ lines, then its common cosine is $1/q$ and
+$n\le D_q$. The same conclusion holds with $n\ge D_q-1$ for the
+three intervals in Table~\ref{tab:intro}.
+\end{lemma}
+\begin{proof}
+For $q\ge19$ we have $L_q<q^2$ and
+\[
+ D_q-q^2>\max\{2R_q,D_{q-2},R_q(R_q+2)/3\}.
+\]
+For the last comparison, six times the difference is
+$q^4-16q^3-55q^2-32q$, positive since
+$q^2-16q-55\ge2$ for $q\ge19$. The other two comparisons follow
+from $R_q(R_q+2)/3>2R_q$ and
+$D_q-q^2-D_{q-2}=4q^3-13q^2+10q-2>0$.
+By Neumann's argument the cosine is $1/p$ for an odd $p$.
+If $p<q$, \eqref{eq:balla} gives a contradiction. If $p>q$,
+\eqref{eq:relative} gives
+\[
+ n\le\frac{d((q+2)^2-1)}{(q+2)^2-d}
+ \le\frac{R_q(R_q+2)}3 ,
+\]
+again impossible. Finally \eqref{eq:balla} with $p=q$ gives
+$n\le D_q$.
+
+For $q=7,9,13$ put $d'=75,116,221$, respectively. In each case
+$D_q-1>\max\{2d',D_{q-2}\}$. The upper bound for $p>q$ at $d'$
+is respectively $1000$, $2784$ and $12376$, all strictly less
+than $D_q-1$. The same argument applies.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:interval} and Table~\ref{tab:intro}]
+If $n\ge D_q-1$, retain exactly $D_q-1$ lines. By
+Lemma~\ref{lem:anginterval} their cosine is $1/q$. Theorem~\ref{thm:ambient}\textup{(i)}
+now gives the excluded system in $\R^{d_q}$. The same proof for
+$n\ge D_q-L_q$ uses part \textup{(ii)} for sufficiently large $q$.
+For $q=7,9,13$ the endpoint exclusions are recalled in
+Section~\ref{sec:applications}. At the left endpoints use
+Corollary~\ref{cor:global-gap}.
+\end{proof}
+
+\section{Arithmetic applications and comparisons}\label{sec:applications}
+A tight set of $D_q$ lines in $\R^{d_q}$ gives a tight spherical
+$5$-design upon taking both unit vectors on each line
+\cite{DGS1977}. Indeed, at $k=0$ the tensor and its contraction
+in Lemma~\ref{lem:tensor} give the fourth and second moments of
+the sphere, and the odd moments vanish by antipodality. Write
+\[
+ q=2m+1,\qquad M=m(m+1)=\frac{q^2-1}{4}.
+\]
+Bannai, Munemasa and Venkov \cite{BMV2005} exclude $m=3,4$.
+Nebe and Venkov \cite[Theorem~4.6 and Corollary~4.7]{NebeVenkov2013}
+give, in particular, the additional exclusions $m=6,10$.
+For clarity we state the two further criteria that we use.
+
+\begin{theorem}[Xu {\cite[Theorems~1.1 and~1.2]{Xu2026}}]\label{arith:xu}
+Let $m$ be positive and even with $\nu_2(M)\le5$, where $\nu_p$
+denotes the $p$-adic valuation. A tight spherical $5$-design in
+dimension $(2m+1)^2-2$ is impossible in either of the following cases.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $m\equiv1\pmod3$ and $\nu_p(M)\le1$ for all primes
+$p\ge7$ with $p\equiv3\pmod4$.
+\item $m\equiv0\pmod3$, $\nu_3(M)=1$, and $\nu_p(M)\le1$
+for all primes $p\ge5$ with $p\not\equiv1\pmod{12}$.
+\end{enumerate}
+\end{theorem}
+
+Combining these exclusions with Corollary~\ref{cor:global-gap} gives
+Table~\ref{tab:numerics}. In the reference column, BMV and NV refer to
+\cite{BMV2005} and \cite{NebeVenkov2013}, and X1 and X2 refer to
+parts \textup{(i)} and \textup{(ii)} of Theorem~\ref{arith:xu}.
+At $q=201$ the repeated prime $5$ is allowed by X1. At $q=337$
+the repeated prime $13$ is allowed by X2.
+\begin{table}[htbp]
+\centering\small
+\caption{Critical dimensions. The last column improves on the
+endpoint-only bound $D_q-1$ by $L_q$ lines.}\label{tab:numerics}
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}rrlcrrr@{}}
+\toprule
+$q$&$d_q$&$M$&Ref.&$L_q$&$D_q-1$&$D_q-L_q-1$\\
+\midrule
+$7$ & $47$ & $2^2\cdot3$ & BMV & $26$ & $1\,127$ & $1\,101$\\
+$9$ & $79$ & $2^2\cdot5$ & BMV & $41$ & $3\,159$ & $3\,118$\\
+$13$ & $167$ & $2\cdot3\cdot7$ & NV & $86$ & $14\,027$ & $13\,941$\\
+$21$ & $439$ & $2\cdot5\cdot11$ & NV & $221$ & $96\,579$ & $96\,358$\\
+$33$ & $1\,087$ & $2^4\cdot17$ & X1 & $545$ & $591\,327$ & $590\,782$\\
+$177$ & $31\,327$ & $2^3\cdot11\cdot89$ & X1 & $15\,758$ & $490\,706\,127$ & $490\,690\,369$\\
+$193$ & $37\,247$ & $2^5\cdot3\cdot97$ & X2 & $18\,736$ & $693\,688\,127$ & $693\,669\,391$\\
+$201$ & $40\,399$ & $2^2\cdot5^2\cdot101$ & X1 & $20\,321$ & $816\,059\,799$ & $816\,039\,478$\\
+$337$ & $113\,567$ & $2^3\cdot3\cdot7\cdot13^2$ & X2 & $57\,125$ & $6\,448\,788\,527$ & $6\,448\,731\,402$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For comparison, Glazyrin and Yu \cite[Theorem~2 and Corollary~1]{GlazyrinYu2018}
+give $D_q$ for $d_q\le d\le R_q$ and $q\ge19$, with $D_q-1$
+when the critical endpoint is impossible. At $q=21$ our finite
+interval estimate gives $96\,578$ for $439\le d\le526$, and the
+critical bound is $96\,358$. At $q=33$ the corresponding values
+are $591\,326$ for $1087\le d\le1222$ and $590\,782$ at $d=1087$.
+The asymptotic threshold in Theorem~\ref{thm:span} is not used
+for either of these finite intervals.
+
+\begin{corollary}\label{cor:density}
+There is a set of positive lower density among the odd integers
+$q$ for which $N(d)\le D_q-\lfloor0.503q^2\rfloor-1$
+simultaneously for all $d_q\le d\le R_q$.
+\end{corollary}
+\begin{proof}
+Take $m=12j+10$ with $j\ge0$. If $6j+5$ and $12j+11$ are
+squarefree, $M=2(6j+5)(12j+11)$ has no odd square factor,
+$8\nmid m$ and $m\equiv1\bmod3$. Theorem~4.6 of
+\cite{NebeVenkov2013} excludes the endpoint.
+Both linear forms are prime to six. Each prime $p\ge5$ excludes
+at most two classes of $j$ modulo $p^2$. For $0\le j<X$ only
+$p\le\sqrt{12X+11}$ need be considered, so the number excluded is
+at most
+\[
+ 2X\sum_{l\ge5}l^{-2}+O(\sqrt X)\le X/2+O(\sqrt X).
+\]
+Use $q=24j+21$ and Corollary~\ref{cor:interval}, discarding finitely
+many $q$. The density here refers to parameters $q$.
+\end{proof}
+\FloatBarrier
+
+\section{Proportional gaps from Gram matrix congruences}\label{sec:cong}
+
+Let $q\ge3$ be odd and put
+\[
+ b=q^2-1,\qquad d=d_q=q^2-2,\qquad
+ D=D_q=db/2,\qquad a=qb/2.
+\]
+Take $n=D-k$ representatives $v_i\in\R^d$ with $v_i^{\mathsf T}v_i=q$
+and $v_i^{\mathsf T}v_j=\pm1$ for $i\ne j$. Write
+$X=[v_1,\ldots,v_n]$, $G=X^{\mathsf T}X$ and $F=XX^{\mathsf T}$,
+so $F$ denotes the frame operator throughout this section.
+All congruences are entrywise.
+
+\begin{theorem}\label{thm:cong}
+If $G^2\equiv zG\pmod m$ for integers $m\ge b/2$ and $z$, then
+\[
+ n=D\qquad\text{or}\qquad n\le \frac{23}{24}D.
+\]
+If $G^2\equiv0\pmod b$, only the second alternative is possible.
+\end{theorem}
+
+Deleting one line from a system of size $D$ gives
+$G^2-aG=-ss^{\mathsf T}$ for a sign vector $s$, by block multiplication
+of the original Gram matrix. The next result allows an error of this rank.
+
+\begin{theorem}\label{thm:err}
+Suppose $q\ge11$ and $m\ge b/2$ is an odd prime power coprime to $b$.
+If $G^2-aG\equiv E\pmod m$ for an integral matrix $E$ of rank at most
+one over $\mathbb{Q}$, then
+\[
+ n=D,\qquad n=D-1,\qquad\text{or}\qquad n<\frac{63}{64}D.
+\]
+In the middle case the system can be completed in $\R^d$.
+\end{theorem}
+
+\subsection{Two estimates for the frame}
+
+The inner product $[B,C]=\tr(BC)-\tr(B)\tr(C)/q^2$ on real symmetric
+$d\times d$ matrices is positive definite since $d<q^2$.
+The matrices $P_i=v_iv_i^{\mathsf T}$ satisfy $[P_i,P_j]=b\delta_{ij}$,
+so $n\le D$. Bessel's inequality applied to $B+\tfrac12\tr(B)I$ gives
+\[
+ \sum_i(v_i^{\mathsf T}Bv_i)^2
+ \le b\tr(B^2)+\tfrac b2(\tr B)^2.
+\]
+For $B=(v_jw^{\mathsf T}+wv_j^{\mathsf T})/2$, cancellation of
+$b(v_j^{\mathsf T}w)^2$ gives $w^{\mathsf T}Fw\le a\|w\|^2$.
+With $x=k/D$ and $\mu=nq/d=(1-x)a$, the identities
+$\tr F=nq$ and $\tr(F^2)=n(n+b)$ yield
+\begin{equation}\label{eq:cong-frame}
+ F\preceq aI,\qquad
+ \|F-\mu I\|_{\mathrm F}^2=\frac{2nk}{d},\qquad
+ \|X^{\mathsf T}BX\|_{\mathrm F}^2\le a^2\|B\|_{\mathrm F}^2,
+\end{equation}
+where the subscript denotes the Frobenius norm.
+In particular $n=D$ implies $F=aI$ and $G^2=aG$.
+
+If $s>0$ representatives lie in a subspace of dimension $d-j$, then
+the trace and squared Frobenius norm of their Gram matrix give
+\begin{equation}\label{eq:cong-support}
+ \frac{sq^2}{s+b}\le d-j,\qquad
+ s\le\frac{(d-j)b}{j+2}.
+\end{equation}
+Thus any hyperplane contains fewer than $2D/3$ representatives.
+For $n>2D/3$, the vectors span $\R^d$ and each nonzero vector in
+$\im G=\im X^{\mathsf T}$ has more than $n-2D/3$ nonzero coordinates.
+
+\subsection{The scalar congruence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cong}]
+Suppose $0<x<1/24$. Choose $\ell\equiv z\pmod m$ closest to $\mu$ and set
+\[
+ T=(F-\ell I)/m,\qquad A=X^{\mathsf T}TX=(G^2-\ell G)/m.
+\]
+By~\eqref{eq:cong-frame}, $T\ne0$. The matrix $A$ is integral and has
+$M=\#\{i:Tv_i\ne0\}$ nonzero columns since $X$ has full row rank.
+Each such column belongs to $\im G$. Counting nonzero entries gives
+\[
+ a^2\tr(T^2)\ge\|A\|_{\mathrm F}^2>M(n-2D/3),\qquad
+ \frac{\tr(T^2)}d>\frac d{q^2}\left(\frac13-x\right)\frac MD
+ >\frac{2M}{9D},
+\]
+where $d/q^2\ge7/9$. On the other hand, orthogonality to the scalar
+matrices gives
+\begin{equation}\label{eq:cong-upper}
+ \frac{\tr(T^2)}{d}
+ =\frac{2nk}{d^2m^2}+\frac{(\mu-\ell)^2}{m^2},
+ \qquad \frac{2nk}{d^2m^2}\le 2x(1-x).
+\end{equation}
+
+All diagonal entries of $A$ equal $(n+b-q\ell)/m$.
+If this is nonzero, then $M=n$. Every off-diagonal entry of
+$H=G^2-\mu G$ lies in $m\Z\pm(\ell-\mu)$ and hence has absolute
+value at least $|\ell-\mu|$. By~\eqref{eq:cong-frame},
+\[
+ n(n-1)(\mu-\ell)^2\le\|H\|_{\mathrm F}^2\le a^2\,\frac{2nk}{d}.
+\]
+Since $q^2/d\le9/7$ and $D\ge28$,
+\[
+ \frac{da^2}{n(n-1)}
+ =\frac{q^2/d}{(1-x)^2-(1-x)/D}<\frac32 .
+\]
+Thus~\eqref{eq:cong-upper} gives $\tr(T^2)/d<5x(1-x)<2n/(9D)$,
+a contradiction.
+
+If the diagonal vanishes, then $\ell=(n+b)/q$ and $\ell-\mu=bx/q$.
+A symmetric matrix of rank one cannot vanish as a quadratic form
+on a spanning set. Hence $\rank T\ge2$, and~\eqref{eq:cong-support}
+with $j=2$ gives $n-M<D/2$. Now~\eqref{eq:cong-upper} yields
+\[
+ \frac{\tr(T^2)}d\le 2x(1-x)+4x^2/q^2
+ \le 2x<\frac29\left(\frac12-x\right)<\frac{2M}{9D},
+\]
+again a contradiction. At $n=D$ we have $G^2=aG$ with
+$a\equiv b/2\pmod b$, excluding the zero congruence modulo $b$.
+\end{proof}
+
+\subsection{A rank-one error}
+
+\begin{proof}[Proof of Theorem~\ref{thm:err}]
+Assume $x\le1/64$ and write $m=p^e$.
+We first show that sign changes of the representatives give
+\begin{equation}\label{eq:cong-sign}
+ G^2-aG\equiv c_0J\pmod m
+\end{equation}
+for some integer $c_0$, where $J$ is the all-ones matrix.
+This is immediate if $E\equiv0$. Otherwise divide $E$ by the highest
+common power $p^h$ of its entries, where $h<e$. The resulting matrix
+has a unit entry modulo $p^{e-h}$, is symmetric modulo this power,
+and has constant diagonal modulo it. All its two-by-two minors vanish.
+A unit entry therefore forces a unit diagonal entry, by the principal
+minor on the same two indices. Taking that diagonal entry as pivot
+expresses the matrix modulo $p^{e-h}$ as $u rr^{\mathsf T}$ with
+$u$ a unit and every $r_i^2\equiv1$. As $p$ is odd, each $r_i$ is a
+sign modulo $p^{e-h}$. Multiplying back by $p^h$ and switching these
+signs proves~\eqref{eq:cong-sign}.
+
+Set $H=G^2-\mu G$. By~\eqref{eq:cong-frame} and $q^2/d\le121/119$,
+\[
+ \frac{\|H\|_{\mathrm F}^2}{n^2m^2}
+ \le\frac{2xq^2}{(1-x)d}<\frac1{30}.
+\]
+Each sign of $G_{ij}$ occurs at more than $2n^2/5$ ordered off-diagonal
+positions. Indeed the two counts sum to $n(n-1)$ and differ by at most
+$na$ since $0\le\mathbf1^{\mathsf T}G\mathbf1\le na$, while
+$n>7000$ and $a/n=q/((1-x)d)<1/10$.
+For each sign take a representative of least absolute value
+\[
+ u_\pm=c_0\pm(a-\mu)+j_\pm m,\qquad j_\pm\in\Z .
+\]
+Every corresponding $H_{ij}$ lies in $u_\pm+m\Z$.
+The preceding estimates give $|u_\pm|<3m/10$. Define
+\[
+ \lambda=\mu+(u_+-u_-)/2,\qquad c=(u_++u_-)/2,\qquad
+ L=G^2-\lambda G .
+\]
+An off-diagonal entry $L_{ij}\ne c$ requires $|H_{ij}|>7m/10$.
+Even counting every diagonal entry, the fraction of entries of $L$
+different from $c$ is less than
+\[
+ \frac{1}{30(7/10)^2}+\frac1n<\frac7{100}.
+\]
+
+We claim that $\rank L\le1$. Every nonzero vector in $\im G$ has
+more than $(8/25)n$ nonzero coordinates, since
+$1-2D/(3n)\ge1-128/189>8/25$.
+Choose a row of $L$ with fewer than $7n/100$ entries different from $c$.
+If $\rank L\ge2$, there is a nonzero vector in $\im L$ vanishing at
+all indices of rows equal to this row, since the restriction to those
+indices has rank at most one. Thus more than $8n/25$ rows differ from
+the chosen row. Each row difference, transposed, lies in $\im G$, so
+each of these rows has more than $(8/25-7/100)n=n/4$ entries different
+from $c$. This contradicts the fraction just obtained.
+
+As $G$ has rank $d>1$, $\lambda$ is a nonzero eigenvalue of $G$.
+It is rational since $\lambda-a=(j_+-j_-)m/2$, hence integral.
+Thus $m\mid\lambda-a$ because $m$ is odd. A symmetric matrix of rank
+at most one with constant diagonal has all entries of equal absolute
+value, here $|c|$ since some entry equals $c$.
+By~\eqref{eq:cong-sign} all entries of $L$ are congruent modulo $m$.
+Since $2|c|<m$, this proves $L=cJ$ with $c\in\Z$.
+
+If $c=0$, then $F=\lambda I$ and~\eqref{eq:cong-frame} gives $k=0$.
+Otherwise $F$ has eigenvalue $\lambda$ with multiplicity $d-1$ and
+one other eigenvalue $\beta$. Write $t=a-\lambda$. Comparing diagonal
+entries, traces and the unique nonzero eigenvalue of $L$ gives
+\[
+ c=qt-k,\qquad \beta-\lambda=qn-d\lambda=qc-2t,\qquad
+ \beta(\beta-\lambda)=cn.
+\]
+Eliminating $\beta$ and $n$ yields
+\[
+ bc(c+1)-4qtc+6t^2-bqt=0.
+\]
+Since $m\mid t$ and $\gcd(m,b)=1$, the prime power $m$ divides
+$c$ or $c+1$. Thus $c=-1$ by $0<|c|<m/2$. The equation now gives
+$t=0$ or $t=q(b-4)/6$. If $t\ne0$, then
+$m\le|t|\le a/64+m/2$ by $|\lambda-\mu|<3m/10$,
+so $|t|\le a/32$, excluding the second root.
+Hence $k=1$ and $\beta=a-q$. For a unit $\beta$-eigenvector $w$ of
+$F$, put $y=\sqrt q\,w$. Then $yy^{\mathsf T}=aI-F$ and
+$X^{\mathsf T}yy^{\mathsf T}X=J$, so $y$ represents the missing line.
+\end{proof}
+
+\subsection{Subsets satisfying a congruence}\label{sec:subset}
+Scalar congruences also restrict proper subsystems. We retain the
+critical dimension and let $q\to\infty$ through odd integers with
+$k=o(q^4)$. The frame estimate \eqref{eq:cong-frame} gives
+$\|F-aI\|_{\mathrm{op}}=o(a)$. In particular the representatives
+span $\R^d$ and generate an integral lattice
+$\Lambda=\sum_i\Z v_i$. Write $\Lambda^*$ for its dual.
+
+\begin{lemma}\label{lem:int-rank}
+If $T\ne0$ is symmetric of rank $r$ and
+$v_i^{\mathsf T}Tv_j\in\Z$ for all $i,j$, then uniformly in $T$,
+\[
+ \frac{\tr(T^2)}{q^2}\ge
+ \left(\frac13-o(1)\right)\frac{r}{r+2}.
+\]
+\end{lemma}
+\begin{proof}
+For $0\ne w\in\Lambda^*$ the fourth moment estimate preceding
+\eqref{eq:cong-frame} gives
+\[
+ (1-o(1))a\|w\|^2
+ \le\sum_i(v_i^{\mathsf T}w)^2
+ \le\sum_i(v_i^{\mathsf T}w)^4
+ \le\tfrac32 b\|w\|^4.
+\]
+Thus $\|w\|^2\ge(1/3-o(1))q$. By \eqref{eq:cong-support}
+at most $(d-r)b/(r+2)$ representatives belong to $\ker T$.
+All other $Tv_i$ are nonzero dual vectors, so
+\[
+ a\tr(T^2)\ge\sum_i\|Tv_i\|^2
+ \ge(1/3-o(1))q\left(n-\frac{(d-r)b}{r+2}\right).
+\]
+Use $n=(1-o(1))db/2$ and $r/(r+2)\ge1/3$.
+\end{proof}
+
+\begin{theorem}\label{thm:subset}
+Suppose $\varnothing\ne S\subsetneq\{1,\ldots,n\}$ and
+$G\operatorname{diag}(\mathbf1_S)G\equiv zG\pmod b$ for an integer $z$.
+Put $U=\sum_{i\in S}v_i v_i^{\mathsf T}$. For all sufficiently large
+$q$ along the sequence there is a $w\in\Lambda^*$ with $\|w\|^2=q/3$
+such that one of the following two rows holds.
+\[
+\begin{array}{c|c|c|c}
+ |S| & U/b & z\bmod b & (w^{\mathsf T}v_i)^2\\ \hline
+ q^2b/6 &(q/6)I+ww^{\mathsf T} & bq/6&(\mathbf1_S)_i\\
+ (q^2-3)b/3 &(q/3)I-ww^{\mathsf T} & bq/3&1-(\mathbf1_S)_i
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Set $s=|S|$, $t=qs/d$ and $A=U-tI$. Expanding the trace gives
+\[
+ \tr(A^2)=s(s+b)-q^2s^2/d=bs(1-s/D)\le bD/4.
+\]
+This is positive since $0<s<D$. Choose $\ell\equiv z\bmod b$
+nearest to $t$, and set $T=(U-\ell I)/b$. Every entry of
+$X^{\mathsf T}TX$ is integral. For $i\ne j$ the distance of
+$v_i^{\mathsf T}Av_j$ from zero is at least $|t-\ell|$. Therefore
+\[
+ n(n-1)(t-\ell)^2\le a^2\tr(A^2),\qquad
+ \tr(T^2)=\frac{\tr(A^2)+d(t-\ell)^2}{b^2}
+ \le(1/4+o(1))q^2 ,
+\]
+since $da^2/(n(n-1))\to1$. Lemma~\ref{lem:int-rank} forces
+$r=\rank T$ to be bounded. Now
+$d(t-\ell)^2/b^2=(\tr T)^2/d\le r\tr(T^2)/d=o(q^2)$.
+Thus $\tr(T^2)\le(1/8+o(1))q^2$, and the lemma forces $r=1$.
+
+Write $T=\epsilon ww^{\mathsf T}$ with $\epsilon=\pm1$.
+The products of any two entries of $X^{\mathsf T}w$ are integers.
+Dividing by a nonzero entry shows that their ratios are rational.
+Consequently $X^{\mathsf T}w=\alpha u$ with $u$ a primitive integral
+vector and $\alpha>0$. B\'ezout's identity gives $\alpha^2\in\Z$.
+Since $w/\alpha\in\Lambda^*$, the dual minimum bound in the proof
+of Lemma~\ref{lem:int-rank} rules out $\alpha^2\ge2$.
+Hence $w\in\Lambda^*$.
+
+Put $h=\ell/b$. Evaluating the identity $U/b=hI+\epsilon ww^{\mathsf T}$
+at the representatives gives
+\[
+ \epsilon(w^{\mathsf T}v_i)^2=(\mathbf1_S)_i+s/b-qh .
+\]
+Both values occur, and the only two nonnegative integer squares
+differing by one are zero and one. For $\epsilon=1$ we obtain
+$s=bqh$ and, by taking traces, $\|w\|^2=2h$. Now
+$s=w^{\mathsf T}Uw=6bh^2$, so $h=q/6$.
+For $\epsilon=-1$ we have $s=b(qh-1)$ and $Uw=0$, so
+$\|w\|^2=h$. The trace gives $qs=b(d-1)h$, hence $h=q/3$.
+\end{proof}
+
+At equality $n=D$ the two rows arise from any dual vector of squared
+norm $q/3$. Indeed the second and fourth moments both equal $q^2b/6$
+in this direction, so all pairings are $0,\pm1$. Polarization gives
+\[
+ \sum_i(w^{\mathsf T}v_i)^2v_iv_i^{\mathsf T}
+ =bww^{\mathsf T}+(bq/6)I .
+\]
+Taking the support and its complement yields the two rows.
+The script \path{verify_ternary.py} checks the identities on the
+$28$ and $276$ lines, giving respectively $12+16$ and $100+176$.
+These are direct checks at small parameters. The theorem makes no
+assumption that every tight system has such a dual vector.
+
+\subsection{A covering condition over residue rings}\label{sec:split}
+
+We now allow arbitrary span dimension $d$.
+
+\begin{theorem}\label{thm:split}
+Let $q\ge3$ be odd. Let $v_1,\ldots,v_n$ span $\R^d$, with squared norms $q$ and
+pairwise inner products $\pm1$. Put $\Lambda=\sum_i\Z v_i$ and
+$b=q^2-1$. Let $p$ be a prime and $e\ge1$ an integer such that
+$2e+\nu_p(2)>\nu_p(b)$. Suppose that
+$\Lambda/p^e\Lambda$ is the direct sum of two free modules of ranks
+$s,t$ whose union contains all but at most $u$ of the reduced vectors.
+Then
+\[
+ \binom{d+1}{2}-n+u+1
+ \ \ge\ \left\lfloor\frac{\min(s,t)^2}{9}\right\rfloor .
+\]
+\end{theorem}
+
+\begin{proof}
+The integral Gram matrix gives rational coordinates for every $v_i$
+in any basis chosen from the vectors. Thus $\Lambda$ is an integral
+lattice of rank $d$. Lift bases of the two summands to a basis of
+$\Lambda\otimes\mathbb Z_p$, and write $g$ for its Gram matrix.
+Put $H=g^{-1}$ and let $I$ index the covered vectors.
+On symmetric matrices over $\mathbb{Q}_p$, with $A(v)=v^{\mathsf T}Av$,
+consider the pairing
+\[
+ B(A,C)=2\operatorname{tr}(HAHC)
+        -\frac{2}{b}\sum_{i\in I}A(v_i)C(v_i).
+\]
+For $M_i=g v_i v_i^{\mathsf T}g$ we have
+$M_i(v_j)=b\delta_{ij}+1$. Hence for $i\in I$,
+\[
+ B(M_i,C)=-\frac{2}{b}\sum_{j\in I} C(v_j).
+\]
+The $M_i$ are independent since the evaluation matrix is
+$bI_n+\mathbf{1}\mathbf{1}^{\mathsf T}$. Their differences for $i\in I$
+lie in the radical, so $\rank B\le\binom{d+1}{2}-n+u+1$.
+
+Write $H=\left(\begin{smallmatrix}P&R\\ R^{\mathsf T}&T\end{smallmatrix}\right)$
+in the dual basis. Let $x,x'$ be integral linear forms supported on the
+first block and $y,y'$ on the second. Identify $xy$ with the symmetric
+matrix of their product. Since $x(v_i)y(v_i)\in
+p^e\mathbb Z_p$ for $i\in I$, we obtain
+\begin{equation}\label{eq:split-mixed}
+ B(xy,x'y')-P(x,x')T(y,y')-R(x,y')R(x',y)\in p\mathbb Z_p .
+\end{equation}
+The individual blocks of $H$ may have denominators.
+
+By integral changes of basis on the two sides, put $R$ in Smith
+normal form, clearing a common denominator first and then restoring it.
+Let $\ell$ count the nonzero diagonal entries of valuation at most zero,
+ordered first. The last $s-\ell$ rows of $P$ have an integral right
+inverse. Otherwise Smith normal form gives a primitive integral
+combination of these rows lying in $p\Z_p^s$. The corresponding rows
+of $R$ already lie in $p\Z_p^t$, so a primitive row $z$ would satisfy
+$zH\in p\Z_p^d$. Multiplying by $g$ contradicts primitivity.
+Likewise, the last $t-\ell$ rows of $T$ have an integral right inverse.
+Pair the products of the selected basis elements with the products
+of the columns of the two right inverses.
+By \eqref{eq:split-mixed} the resulting matrix is the identity modulo
+$p$, giving rank at least $(s-\ell)(t-\ell)$.
+
+On the first $\ell$ coordinates the square block of $R$ has integral
+inverse. Choose two bases $x_i,x'_j$ of the first $\ell$ coordinates
+on the $P$ side so that $P(x_i,x'_j)=0$ for $i\ne j$, using independent
+integral row and column operations. Choose integral forms $y_j,y'_i$
+on the other side with
+$R(x'_k,y_j)=\delta_{kj}$ and $R(x_k,y'_i)=\delta_{ki}$.
+Pair $x_i y_j$ with $x'_j y'_i$, indexing both lists by
+$j\le\lfloor\ell/2\rfloor<i\le\ell$.
+The $P$ term vanishes throughout, and \eqref{eq:split-mixed} again
+gives the identity modulo $p$. This gives rank at least
+$\lfloor\ell^2/4\rfloor$. The first estimate suffices if
+$3\ell\le 2\min(s,t)$ and the second suffices otherwise.
+\end{proof}
+
+In particular, if $s,t=d/2+o(d)$ and $u=o(d^2)$, then
+$n\le (17/36+o(1))d^2$.
+
+\section{Concluding remarks and future directions}\label{sec:further}
+
+\subsection{The asymptotic question}
+De Caen \cite{deCaen} constructed $2(d+1)^2/9$ equiangular lines
+when $d=3\cdot2^{2t-1}-1$. Together with Gerzon's bound this gives
+\[
+ \frac29\le \limsup_{d\to\infty}\frac{N(d)}{d^2}\le\frac12.
+\]
+Barg and Yu \cite[(1.4)]{BargYu} record this interval, and
+Glazyrin and Yu \cite[Section~7, question~4]{GlazyrinYu2018}
+ask for the exact upper limit. We single out the following weaker
+target.
+
+\begin{conjecture}[Strict asymptotic gap]\label{conj:lim}
+There is an absolute $\varepsilon>0$ such that
+$N(d)\le(1/2-\varepsilon)d^2$ for all sufficiently large $d$.
+Equivalently,
+\[
+ \limsup_{d\to\infty}\frac{N(d)}{d^2}<\frac12 .
+\]
+\end{conjecture}
+
+The following reformulation isolates the range of possible counterexamples. Here $d$ is the actual span dimension.
+
+\begin{proposition}\label{prop:window}
+Conjecture~\ref{conj:lim} is equivalent to the existence of a fixed
+$0<\eta<1$ such that, for every sufficiently large odd $q$, every
+system of common cosine $1/q$ with
+\[
+ d_q\le d\le(1+\eta)d_q
+\]
+has $n\le(1-\eta)D_q$.
+\end{proposition}
+\begin{proof}
+Assuming the conjecture, choose $\eta>0$ so small that
+$(1-2\varepsilon)(1+\eta)^2<1-\eta$ and use
+$D_q\ge d_q^2/2$. Conversely, if the conjecture fails, take a
+sequence of systems with $d\to\infty$ and $n/d^2\to1/2$.
+We may pass to the actual spans since Gerzon's bound forces their
+dimensions to be asymptotic to the original ambient dimensions.
+Eventually $n>2d$, so the cosine is $1/q$ with $q$ odd.
+By \eqref{eq:balla}, $n\le D_q$, whence $q\to\infty$ and
+$q^2\ge(1-o(1))d$. The trace inequality
+$nq^2\le d(n+q^2-1)$ gives $q^2\le d(n-1)/(n-d)$.
+Moreover $q^2\ge d+3$ would imply $n\le d(d+2)/3$.
+Thus eventually $d\ge d_q$, $d/d_q\to1$ and $n/D_q\to1$,
+contradicting the proposed bound for any fixed $\eta$.
+\end{proof}
+
+\subsection{What completion excludes}
+Proposition~\ref{prop:real} reduces completion by one line to the
+existence of a complex point in a projective intersection. In the
+critical dimension the linear space has dimension $k-1$ for $k>0$
+and the Veronese variety has dimension $d_q-1$. Their dimensions
+sum to less than the ambient dimension $D_q-1$ whenever
+$k<D_q-d_q+1$. Thus the projective dimension theorem alone gives
+no point throughout the range $k=o(q^4)$. Flatness supplies the
+additional information in our proof.
+
+The rank obstruction \eqref{eq:integral} forces an extension at
+positive deficiencies up to roughly half the critical dimension.
+The sharpness example in Section~\ref{sec:flat} explains why a
+better universal coefficient for flat maps alone cannot enlarge
+this range. The trace comparison in Section~\ref{sec:refine}
+uses the additional metric structure to pass $q^2/2$. The dimension
+argument of Theorem~\ref{thm:span} addresses a different difficulty.
+It proves that for $d\le2q^2$ and $k\le q^2-Cq$ the entire system
+already lies in a critical-dimensional subspace.
+
+In particular, along a putative counterexample sequence in
+Proposition~\ref{prop:window}, we obtain the following implications
+for each sufficiently large index.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $k\le L_q$, the system spans $d_q$ dimensions and has a
+unique tight completion.
+\item If $L_q<k\le q^2-Cq$, it still spans $d_q$ dimensions.
+Our completion argument does not cover the whole of this range.
+\item If $d>d_q$, necessarily $k>q^2-Cq$.
+\end{enumerate}
+Here $C$ is the absolute constant in Theorem~\ref{thm:span}.
+The estimates leave open the range $q^2=o(k)$ and $k=o(q^4)$. For instance,
+$k=q^3$ has the required asymptotic size and
+lies beyond the completion range. Existence at these parameters
+is unknown. Corollary~\ref{cor:overlap} shows how uniqueness can
+persist well beyond the range in which we prove existence.
+Even a gap of $0.503q^2$ changes
+$n/d_q^2$ by only $O(q^{-2})$.
+
+\subsection{Where the arithmetic argument stops}
+Theorems~\ref{thm:cong} and \ref{thm:err} give gaps proportional
+to $D_q$. The difficulty is to obtain suitable congruences from
+near equality. To see the obstruction, delete one line from a tight
+system and write its original integral Gram matrix in blocks as
+\[
+ \widehat G=\begin{pmatrix}G&s\\s^{\mathsf T}&q\end{pmatrix},
+ \qquad \widehat G^2=a\widehat G,\qquad a=q(q^2-1)/2.
+\]
+Then $G^2-aG=-ss^{\mathsf T}$. In fact $G^2\equiv zG\pmod{(q^2-1)/2}$
+is impossible for every $z$. After switching $s$ to the all-ones
+vector, $(a-z)G_{ij}\equiv1\pmod{(q^2-1)/2}$ for all $i\ne j$ would
+force all off-diagonal signs to agree since $(q^2-1)/2>2$. Such a Gram
+matrix has rank at least $D_q-2>d_q$.
+More generally, deletion of $h$ lines introduces a correction
+$-UU^{\mathsf T}$ with $h$ columns in $U$. This motivates the
+rank-one analysis in Theorem~\ref{thm:err}. Its proof uses the two
+square roots of unity modulo an odd prime power and the coprimality
+of that modulus with $q^2-1$. Those steps do not apply to a general
+low-rank correction modulo $q^2-1$.
+
+Theorem~\ref{thm:split} gives a second route to a proportional gap.
+On a sequence with $n/d^2\to1/2$, for every admissible modulus and
+any two complementary factors of ranks at least $\theta d$, at least
+$(\theta^2/9-o(1))d^2$ representatives must lie outside their union.
+There is no general reason for such a union to cover almost all
+representatives. The lattice identities in the supplement illustrate
+the same difficulty. At positive deficiency the fourth moment has
+a residual term, and the integral matrix of squared representatives
+is rectangular. Small real errors alone give no control of the
+denominators in the moment congruences.
+
+\subsection{Necessary conditions in finite characteristic}
+The supplement gives restrictions that do survive along every
+sequence in Proposition~\ref{prop:window} with $n/d^2\to1/2$.
+Eventually the Gram kernel has minimum weight at least $14$ in
+characteristic three and at least $16$ in every larger odd
+characteristic. For each odd prime $p\parallel(q^2-1)$ the Gram
+matrix has rank $d-o(d)$ modulo $p$. The span of the coordinatewise
+products of its rows has a hull of dimension $n/2-o(n)$.
+These estimates control small dependencies and the dimension of
+a space of quadratic evaluations. They do not force the existence
+of a proper subset satisfying Theorem~\ref{thm:subset}, or of a
+cover as in Theorem~\ref{thm:split}. Even at equality the ternary
+Hilbert function can depend on the lattice discriminant. For the
+$276$ lines it is essential to distinguish all linear evaluations
+from the smaller space generated by the Gram rows.
+
+\subsection{Two remaining problems}
+First, exclude tight systems for all sufficiently large odd $q$.
+An infinite family would itself give the upper limit $1/2$.
+Second, exclude noncompletable systems in the full window of
+Proposition~\ref{prop:window}. Even if all large tight endpoints
+were excluded, completability only for $k=O(q^2)$ would leave the
+intermediate deficiencies above. One concrete question is whether a
+congruence $G^2-zG\equiv E\bmod m$ with $m\ge (q^2-1)/2$ and an integral
+representative of rank $o(q^2)$ can force completion or a proportional
+gap under additional, verifiable hypotheses. Entrywise reduction to
+small representatives can increase rank, and the existence of such an
+error for arbitrary near-extremal systems is itself open.
+In particular the coefficient $23/48$ applies in critical dimension
+under the zero congruence of Theorem~\ref{thm:cong}. The strict
+asymptotic gap for arbitrary real equiangular lines remains open.
+
+\bigskip
+\noindent\textbf{Supplementary material and reproducibility.}
+The accompanying supplement gives lattice and moment identities
+and the results on Gram codes and ternary evaluation. The script
+\path{verify_bounds.py} checks the numerical tables and selected scalar
+comparisons in the proofs by exact arithmetic. The proofs of
+the completion theorems do not depend on a computer search.
+
+\medskip
+\noindent\textbf{Declaration of generative AI use.}
+The authors used ChatGPT (OpenAI) in mathematical exploration,
+in developing and checking candidate proofs, in comparing
+references, and in preparing the text and verification scripts.
+The authors are responsible for the mathematical arguments,
+attribution and final text.
+% Before submitting, all authors should confirm the proofs and the disclosure.
+
+\begin{thebibliography}{99}
+
+\bibitem{Balla2025}
+I.~Balla,
+\emph{Equiangular lines via matrix projection},
+Adv. Math. \textbf{482}, Part B (2025), Article 110620.
+\href{https://doi.org/10.1016/j.aim.2025.110620}{doi:10.1016/j.aim.2025.110620}.
+Theorem numbering follows
+\href{https://arxiv.org/abs/2110.15842v5}{arXiv:2110.15842v5}.
+
+\bibitem{BMV2005}
+E.~Bannai, A.~Munemasa, and B.~Venkov,
+\emph{The nonexistence of certain tight spherical designs},
+Algebra i Analiz \textbf{16} (2004), no.~4, 1--23;
+English translation, St. Petersburg Math. J.
+\textbf{16} (2005), no.~4, 609--625.
+\href{https://doi.org/10.1090/S1061-0022-05-00868-X}{doi:10.1090/S1061-0022-05-00868-X}.
+
+\bibitem{BargYu}
+A.~Barg and W.-H.~Yu,
+\emph{New bounds for equiangular lines},
+\href{https://arxiv.org/abs/1311.3219}{arXiv:1311.3219}, equation~(1.4).
+
+\bibitem{Blekherman}
+G.~Blekherman, \emph{Positive Gorenstein ideals},
+\href{https://arxiv.org/abs/1203.3775}{arXiv:1203.3775}.
+
+\bibitem{CKMY2021}
+M.-Y.~Cao, J.~H.~Koolen, A.~Munemasa, and K.~Yoshino,
+\emph{Maximality of Seidel matrices and switching roots of graphs},
+Graphs Combin. \textbf{37} (2021), 1491--1507.
+\href{https://doi.org/10.1007/s00373-021-02359-w}{doi:10.1007/s00373-021-02359-w}.
+
+\bibitem{ChenEtAl}
+L.~Chen, D.~Chu, L.~Qian and Y.~Shen,
+\emph{Separability of completely symmetric states in a multipartite system},
+Phys. Rev. A \textbf{99} (2019), 032312.
+\href{https://arxiv.org/abs/1812.04182}{arXiv:1812.04182}.
+
+\bibitem{DajczerTojeiro1992}
+M.~Dajczer and R.~Tojeiro,
+\emph{On compositions of isometric immersions},
+J. Differential Geom. \textbf{36} (1992), no.~1, 1--18.
+\href{https://doi.org/10.4310/jdg/1214448440}{doi:10.4310/jdg/1214448440}.
+
+\bibitem{deCaen}
+D.~de~Caen, \emph{Large equiangular sets of lines in Euclidean space},
+Electron. J. Combin. \textbf{7} (2000), Research Paper 55.
+
+\bibitem{deLaat2022}
+D.~de~Laat, F.~C.~Machado, F.~M.~de~Oliveira~Filho, and F.~Vallentin,
+\emph{\(k\)-point semidefinite programming bounds for equiangular lines},
+Math. Program. \textbf{194} (2022), nos.~1--2, 533--567.
+\href{https://doi.org/10.1007/s10107-021-01638-x}{doi:10.1007/s10107-021-01638-x}.
+\href{https://arxiv.org/abs/1812.06045}{arXiv:1812.06045}.
+
+\bibitem{DGS1977}
+P.~Delsarte, J.~M.~Goethals, and J.~J.~Seidel,
+\emph{Spherical codes and designs},
+Geom. Dedicata \textbf{6} (1977), no.~3, 363--388.
+\href{https://doi.org/10.1007/BF03187604}{doi:10.1007/BF03187604}.
+
+\bibitem{DLY}
+V.~Djaljapayan, Z.-Q.~Liao and W.-H.~Yu,
+\emph{Extremal equiangular lines in fixed dimension and at a prescribed angle},
+preprint, 2026,
+\href{https://arxiv.org/abs/2611.34855v2}{arXiv:2611.34855v2}.
+
+\bibitem{GeLiu}
+C.~Ge and S.~Liu, \emph{New bounds for equiangular lines and Balla's conjecture},
+preprint, 2026,
+\href{https://arxiv.org/abs/2606.29392}{arXiv:2606.29392}.
+
+\bibitem{GlazyrinYu2018}
+A.~Glazyrin and W.-H.~Yu,
+\emph{Upper bounds for \(s\)-distance sets and equiangular lines},
+Adv. Math. \textbf{330} (2018), 810--833.
+\href{https://doi.org/10.1016/j.aim.2018.03.024}{doi:10.1016/j.aim.2018.03.024}.
+\href{https://arxiv.org/abs/1611.09479}{arXiv:1611.09479}.
+
+\bibitem{GKMS2016}
+G.~Greaves, J.~H.~Koolen, A.~Munemasa, and F.~Sz\"oll\H{o}si,
+\emph{Equiangular lines in Euclidean spaces},
+J. Combin. Theory Ser. A \textbf{138} (2016), 208--235.
+\href{https://doi.org/10.1016/j.jcta.2015.09.008}{doi:10.1016/j.jcta.2015.09.008}.
+\href{https://arxiv.org/abs/1403.2155}{arXiv:1403.2155}.
+
+\bibitem{JiangEtAl2021}
+Z.~Jiang, J.~Tidor, Y.~Yao, S.~Zhang, and Y.~Zhao,
+\emph{Equiangular lines with a fixed angle},
+Ann. of Math. (2) \textbf{194} (2021), no.~3, 729--743.
+\href{https://doi.org/10.4007/annals.2021.194.3.3}{doi:10.4007/annals.2021.194.3.3}.
+
+\bibitem{KingTang2019}
+E.~J.~King and X.~Tang,
+\emph{New upper bounds for equiangular lines by pillar decomposition},
+SIAM J. Discrete Math. \textbf{33} (2019), no.~4,
+2479--2508.
+\href{https://doi.org/10.1137/19M1248881}{doi:10.1137/19M1248881}.
+Theorem numbering follows
+\href{https://arxiv.org/abs/1606.03259v4}{arXiv:1606.03259v4}.
+
+\bibitem{LemmensSeidel1973}
+P.~W.~H.~Lemmens and J.~J.~Seidel,
+\emph{Equiangular lines},
+J. Algebra \textbf{24} (1973), no.~3, 494--512.
+\href{https://doi.org/10.1016/0021-8693(73)90123-3}{doi:10.1016/0021-8693(73)90123-3}.
+
+\bibitem{Morvan}
+J.-M.~Morvan, \emph{On a conjecture of Elie Cartan concerning the Gauss
+equation of a flat submanifold}, preprint, 2026,
+\href{https://arxiv.org/abs/2611.24415}{arXiv:2611.24415}.
+
+\bibitem{NebeVenkov2013}
+G.~Nebe and B.~Venkov,
+\emph{On tight spherical designs},
+Algebra i Analiz \textbf{24} (2012), no.~3, 163--171;
+English translation, St. Petersburg Math. J.
+\textbf{24} (2013), no.~3, 485--491.
+\href{https://doi.org/10.1090/S1061-0022-2013-01249-0}{doi:10.1090/S1061-0022-2013-01249-0}.
+\href{https://arxiv.org/abs/1201.1830}{arXiv:1201.1830}.
+
+\bibitem{Xu2026}
+Z.~Xu,
+\emph{Arithmetic nonexistence conditions for tight spherical
+\(5\)-designs}, preprint, 2026.
+\href{https://arxiv.org/abs/2609.36725v2}{arXiv:2609.36725v2},
+30 September 2026.
+
+\bibitem{Yu2017}
+W.-H.~Yu,
+\emph{New bounds for equiangular lines and spherical two-distance sets},
+SIAM J. Discrete Math. \textbf{31} (2017), no.~2, 908--917.
+\href{https://doi.org/10.1137/16M109377X}{doi:10.1137/16M109377X}.
+\href{https://arxiv.org/abs/1609.01036}{arXiv:1609.01036}.
+
+\end{thebibliography}
+\end{document}

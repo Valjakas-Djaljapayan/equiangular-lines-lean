@@ -1,0 +1,12 @@
+name = "gerzon"
+version = "0.1.0"
+defaultTargets = ["Gerzon"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "Gerzon"
+roots = ["Geometry", "Residual", "Rank", "Basis", "Lines", "Flat", "PairRank", "Rayleigh", "PairSmall", "PairSplit", "Pairing", "Threshold", "Critical", "TensorModel", "Refinement", "Polar", "Frames", "Full", "Bounds", "Coordinates", "Projective", "TwoDistance", "UniqueTheorem", "Overlap", "HoleScalar", "FurtherBounds", "CongruencesReal", "CongruenceNorm", "Congruences", "RankOneError", "CongruenceSubset", "CoveringWindow", "Characters", "Maximal", "DenseProjection", "DenseScalar", "Packet", "SpanEstimates", "SpanCost", "SpanTests", "SpanFinal", "PacketTrace", "PacketLocal", "PacketScores", "SpanRigid", "Plateau", "DenseBound", "Neumann", "GapEquivalence", "TightDesign", "Applications", "EvenMoment", "EvenDual", "EvenDet", "LatticeDet", "ParityBasis", "DenseInterval", "NumericTables", "Density", "Nine", "Citations", "CompletionCorollaries", "CoveringForms", "CoveringLattice", "Elimination", "CoveringTheorem", "CongruenceConsequences", "Gerzon"]

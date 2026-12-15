@@ -1,0 +1,190 @@
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
+Built in an empty output directory with external libraries only.
+All checks below are exit-code 0. SHA-256 digests are for the source files.
+
+PASS Bounds.lean  sha256 2bf34180eaab9321b8ad09ba7731a63f7a2c054e7a59e5bfc622dc06d55b8f51
+PASS Geometry.lean  sha256 fd4b65c441f763d9cba0f0fd6aca9ad935923cf3b2009bd3e2c1cbe95f58a195
+PASS Residual.lean  sha256 f70b2faaaf4d42d9cdd604f3b44cbc552134699f230735b4b489f4b404a00347
+PASS Flat.lean  sha256 55d57896235ff3639a692d0dac077b82166c4ab58c9c6e9b56206996c4ebacbf
+PASS Rank.lean  sha256 9131bf0191d3ac3cba706f39c3a5abfef6dcb38fd0da1b66dee1b7168698846a
+PASS UniqueTheorem.lean  sha256 2dab553da29d990dd7f2be8b80921907acc3ad5baf97a0a5ebef51b7608a551f
+PASS Overlap.lean  sha256 0fca597fcc2a9b456da5aa1511bbe13cdfec5bed8ead272835f5a34d9ae47a46
+PASS HoleScalar.lean  sha256 e1b2771616b18636551982221ffe231a97499d3201ccd5108c35d8b590e3e71a
+PASS PairRank.lean  sha256 816910dd62a02a77910bed743d613dac36467bbaee593ec0ac782940d6fa5158
+PASS Rayleigh.lean  sha256 fa15ea0dd60de7e6cda33dbe7028443620b7a04fdc8b3c4a5393bd96952e2ae6
+PASS PairSmall.lean  sha256 9736c13715d3188fddd33f7df3703d17c3c878eceb97f36db173d92952f6b2d7
+PASS FurtherBounds.lean  sha256 c33a412b83463d581694be52969cd565b55eb661d69f4717e28c6ef74074ded8
+PASS Packet.lean  sha256 da62d4a2a679c30787682b3465e972cb41bdff308aee06dcfa6bb43cedb5a557
+PASS PairSplit.lean  sha256 9587981f59401117602ec419815e4d667c9abdfea4231cfe8694a571f16c9f80
+PASS Threshold.lean  sha256 132aac494b178ddf41b208de4a530c68a5d9854a07cd09559f48d19b49ef8ea7
+PASS Refinement.lean  sha256 16f677a767aef00a13471b2bf153bb45dc7c1ffe6f79deda4e76528b2d495112
+PASS Pairing.lean  sha256 a8f869f59866bff063c4c93499f4ecae29ea87c135027630c7197b19210fc762
+PASS SpanEstimates.lean  sha256 2893cfa36c615dcdf420fccdc36f19b488c48107e894187923617281fc47a376
+PASS CongruencesReal.lean  sha256 ac7eabb3d001cad10aac99783135d2d80c7af21ea1834ee4962d0cfdf2f4c858
+PASS Polar.lean  sha256 431b130f0fbb833201182fdf21840f715149b9fe2148a30242de318cd3da2d06
+PASS Basis.lean  sha256 503a7350b45054b724e238817f52bef1bedf939f1bbbf1e85d2f75bb81bc704f
+PASS Lines.lean  sha256 10a829c63acf3fa69742dcd5422c8274906eb66ef36c1ad9936fcdc4a6525489
+PASS Critical.lean  sha256 d4b4e54a885c517459b828f2aa0f96eca452870a000527243ce5c49b4e6f3473
+PASS SpanCost.lean  sha256 fb1d44558c53e82ec6119920ecf51e1e3fe195f640b3e30f7945055b2bb5b6a8
+PASS SpanTests.lean  sha256 07b50278c7703d266b80efed48c3aff9af2f72243ac4f234ae3c4110686968c8
+PASS CongruenceNorm.lean  sha256 555673b232d52b3ba946a71530266df8f9f8f3f1daa433f10bd80ab1db45141d
+PASS Frames.lean  sha256 8a6118c49df9e4044a7cfedd3b54f67eca6412faa867c46c285f8de1715802cd
+PASS TensorModel.lean  sha256 d50a949d58c2474c959849d303e2962b3c8c1922995404eecd6a3ec31b2a47b0
+PASS PacketTrace.lean  sha256 26ce5407f4c191de48992fff294edd975e0c163c485ac5a161bf78a3ea369c8f
+PASS Congruences.lean  sha256 46aefbc5dfa54b2e8bb460d743aab715a1c75ece873a919bbe028d2565680bb8
+PASS Coordinates.lean  sha256 7fbdef77768df8f21934a51346c5835c8eb9941e57e0fb335cee1dafa840f57d
+PASS PacketScores.lean  sha256 df48819475eda9848bbb339908fb58fd1a7d725eef0bfa300987afd88a73563c
+PASS PacketLocal.lean  sha256 df6bf8b1275b579e11a8acbd678cf713ded30ae2a804ac833d010418115eee07
+PASS Full.lean  sha256 12fc24a2a2d1902c9b0398139ebd739702f3d1e1781433b153891a715d9bd7e0
+PASS CongruenceSubset.lean  sha256 b60c00acfd526e88801f7b8788057cd7d7aafed0d7c1342232bbda892887e808
+PASS SpanFinal.lean  sha256 dc3f04c5d7979b0828bbb3a61f1ec1acdfbed2c9867065032c6a4d783ac1b9e1
+PASS Maximal.lean  sha256 446549d955821105e4690cc53a748712211f5fc740f426a33e184f3e8da6580b
+PASS CoveringWindow.lean  sha256 4f37a2ade1213ee7fdcc17e532576d7bab659a804783cbad0517790bd511fd38
+PASS SpanRigid.lean  sha256 db14c358379764329f36380fc0da34c90d5e497efdb1cc540141a06c23ff164b
+PASS DenseProjection.lean  sha256 b6cd2dc8dfe1197a8d30c010c920d223035bec8f2e49f3f0752112233fd88258
+PASS Plateau.lean  sha256 a5cd814099490b95bc507e9c73d9fc62dde544a1c8f53c53045d00374be84bac
+PASS DenseScalar.lean  sha256 4d433bf4ac50674852c99921be0f55841b53f6a451bf12f0dd97c725492ac14c
+PASS Neumann.lean  sha256 f49f67d4307b5a2b8db01d2b620375dc9f9bc36d594641754e7e0f3e96d93681
+PASS TightDesign.lean  sha256 97e8b1f2fd92503588299201746d5b4a63868a8269b54e644ce7edfbc01fafc9
+PASS DenseBound.lean  sha256 15bef875d7d483f163f5606310023a1bf88417ce65fb2b2aca34878d566ca08c
+PASS EvenDet.lean  sha256 17fbdf66270c922381d65a8bb4526aa02ae29b61eb92989dd198fb074c5186b7
+PASS ParityBasis.lean  sha256 8ffdd523e23d7742e59261e643cb7dfd4f84e4c9d7dc1cba8a940d7be1bc6fef
+PASS DenseInterval.lean  sha256 9e46608409a4d7e48c00d08639ac8676d304f40c98c10853879a3f3001ac3030
+PASS Projective.lean  sha256 5384c7cefa16749a7c3490fb5e9bc5c7892285d510bc44ed9865820ffd9539ca
+PASS Elimination.lean  sha256 098490ef65dfe4b25d0a06183f777b09c9b53bd0e25b60c798cf645e7ed62ab6
+PASS Applications.lean  sha256 ac0fdd12ac1cbf9df642a343b57624a14e338379770b601a5c4f57c8c2001bcc
+PASS CoveringForms.lean  sha256 7e0334ce8444fafea44e1e653a3ea674ca4913d525ef865f45d953c7f8edffb3
+PASS CoveringLattice.lean  sha256 6c7918e8c54b15ad56803cd54ab69c9a139b9fe30c9f730df40d3a6e3f918ca8
+PASS RankOneError.lean  sha256 ccf449ebcb746cf0daf6ea0fbab1a9ac5e1b121354ec93eb926f8e94c001eb76
+PASS LatticeDet.lean  sha256 124d4dcfe2a8858f567ee80281c3ae1fa8a6c6ca0b619160e22cb226e980b23e
+PASS NumericTables.lean  sha256 db8f381d6f1426a3e26a053019a2b70ddb78049d911a44e4524141a8b3ec7371
+PASS EvenMoment.lean  sha256 809a7abe3a34ad714bb7c7f2d9b81483582d7e4859dc73a37437735525253ecd
+PASS EvenDual.lean  sha256 f47b2d51e2a946c16cd2ce531e091b91269b3b97676a0bdea15e8f54adc35e35
+PASS Density.lean  sha256 b21309f0d3841bc85c316d7f38f72e7319cea18b7f3789f90a2c6dad119d9e88
+PASS CongruenceConsequences.lean  sha256 541a30f2cc119dbbd5791ea0656d4ec53f6486f4876574564f9edb3cd1766697
+PASS GapEquivalence.lean  sha256 2dc7074e2f326c7115f867c0cbb73aa9e8a121103217184d4ceeb178a9f881d8
+PASS CoveringTheorem.lean  sha256 c6389822faa6d0efd98317f359d29ede918fedbe1efe516f571d687500146172
+PASS Nine.lean  sha256 22583c4a15710085a73c4595750a4ca59a420efbcf4ffba18a8dac52b0adde30
+PASS CompletionCorollaries.lean  sha256 01d66559aff3f8207cf8105720b151e88fde9b34ae8fd87dd811c6205e00af45
+PASS Citations.lean  sha256 2f0be5ece7fcf81d59898946a807f3482eb189e5a832959d702ed4caf63756be
+PASS Characters.lean  sha256 16403c82afc385286e41460016d65ee70ad7f62c7a5b2fb1f6e17946ac48a25e
+PASS TwoDistance.lean  sha256 e124c6f15742d1d3e85744fa9f5d9c253c79b3cf92d2c24a088ee580467dfa9d
+PASS Gerzon.lean  sha256 8f1952f6b480de533c6c25814681ff9f55def3670b4067868134da735f78b5a4
+
+PASS 67 proof modules and Gerzon.lean
+68/68 compiled files are byte-identical to the previous kernel-checked build.
+
+Compiler diagnostics
+
+TensorModel.lean:117:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Polar.lean:58:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.Flat.regularKernel':
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Polar.lean:505:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.Flat.kernelGrowth':
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Frames.lean:204:8: warning: automatically included section variable(s) unused in theorem '_private.Frames.0.Gerzon.Frame.norm_quot':
+  [InnerProductSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Full.lean:25:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.Frame.pack_cross':
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Full.lean:39:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.Frame.ann_sub':
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Coordinates.lean:18:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.Geometry.System.rescale':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Coordinates.lean:50:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.Geometry.unitFromScaled':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Coordinates.lean:85:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.Geometry.inSpan_ip':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Projective.lean:374:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.Projective.chartRealIff':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+HoleScalar.lean:385:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FurtherBounds.lean:587:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.Uniqueness.profile':
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+FurtherBounds.lean:620:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.Uniqueness.profile_dot':
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+FurtherBounds.lean:644:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FurtherBounds.lean:666:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FurtherBounds.lean:667:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+CongruenceSubset.lean:128:5: warning: unused variable `hε`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+DenseScalar.lean:16:19: warning: unused variable `hm`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+SpanEstimates.lean:32:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.SpanBounds.split_energy':
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+SpanEstimates.lean:64:49: warning: unused variable `he`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+SpanEstimates.lean:377:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.SpanBounds.sum_enum':
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+SpanEstimates.lean:684:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.SpanBounds.Frame.dim_range':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+SpanEstimates.lean:694:44: warning: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+SpanCost.lean:36:5: warning: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+SpanTests.lean:200:61: warning: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+SpanTests.lean:304:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.SpanBounds.K_entry':
+  [Fintype γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype γ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+SpanTests.lean:513:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.SpanBounds.block_gram':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+SpanTests.lean:556:0: warning: automatically included section variable(s) unused in theorem 'Gerzon.SpanBounds.K_symmetric':
+  [Fintype γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype γ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+SpanTests.lean:623:24: warning: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Neumann.lean:198:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`

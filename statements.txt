@@ -1,0 +1,400 @@
+def Gerzon.Bounds.d : ℕ → ℕ :=
+fun q => q * q - 2
+def Gerzon.Bounds.D : ℕ → ℕ :=
+fun q => Bounds.cap (Bounds.d q)
+def Gerzon.Bounds.R : ℕ → ℕ :=
+fun q => (q + 2) * (q + 2) - 3
+def Gerzon.Bounds.L : ℕ → ℕ :=
+fun q => if q < 101 then (q * q + 1) / 2 + Bounds.eps q else 503 * (q * q) / 1000
+structure Gerzon.Geometry.System {d : ℕ} {ι : Type} (x : ι → Geometry.Vec d) (α : ℝ) : Prop
+number of parameters: 4
+fields:
+  Gerzon.Geometry.System.angle : 0 ≤ α ∧ α < 1
+  Gerzon.Geometry.System.unit : ∀ (i : ι), Geometry.ip (x i) (x i) = 1
+  Gerzon.Geometry.System.equi : ∀ (i j : ι), i ≠ j → |Geometry.ip (x i) (x j)| = α
+constructor:
+  Gerzon.Geometry.System.mk {d : ℕ} {ι : Type} {x : ι → Geometry.Vec d} {α : ℝ} (angle : 0 ≤ α ∧ α < 1)
+    (unit : ∀ (i : ι), Geometry.ip (x i) (x i) = 1) (equi : ∀ (i j : ι), i ≠ j → |Geometry.ip (x i) (x j)| = α) :
+    Geometry.System x α
+structure Gerzon.Geometry.Lines {d : ℕ} (q : ℝ) (S : Finset (Geometry.Symm d)) : Prop
+number of parameters: 3
+fields:
+  Gerzon.Geometry.Lines.qgt : 1 < q
+  Gerzon.Geometry.Lines.dim : q ^ 2 = ↑d + 2
+  Gerzon.Geometry.Lines.repr : ∀ A ∈ S, ∃ x, Geometry.ip x x = q ∧ Geometry.P x = A
+  Gerzon.Geometry.Lines.ortho : ∀ A ∈ S, ∀ C ∈ S, A ≠ C → Geometry.g q A C = 0
+constructor:
+  Gerzon.Geometry.Lines.mk {d : ℕ} {q : ℝ} {S : Finset (Geometry.Symm d)} (qgt : 1 < q) (dim : q ^ 2 = ↑d + 2)
+    (repr : ∀ A ∈ S, ∃ x, Geometry.ip x x = q ∧ Geometry.P x = A)
+    (ortho : ∀ A ∈ S, ∀ C ∈ S, A ≠ C → Geometry.g q A C = 0) : Geometry.Lines q S
+def Gerzon.Geometry.Completes : {d : ℕ} → ℝ → Finset (Geometry.Symm d) → Finset (Geometry.Symm d) → Prop :=
+fun {d} q S T => S ⊆ T ∧ Geometry.Lines q T ∧ T.card = (d + 1).choose 2
+def Gerzon.Maximal.attainable : ℕ → ℕ → Prop :=
+fun m n => ∃ x α, Geometry.System x α
+def Gerzon.Maximal.N : ℕ → ℕ :=
+fun m => Nat.findGreatest (Maximal.attainable m) (Bounds.cap m)
+Gerzon.Geometry.completion {d p k : ℕ} {S : Finset (Geometry.Symm d)} (hp : 3 ≤ p) (hodd : p % 2 = 1)
+  (h : Geometry.Lines (↑p) S) (hc : S.card + k = (d + 1).choose 2) (hs : k ≤ Threshold.limit p) :
+  ∃! T, Geometry.Completes (↑p) S T
+Gerzon.Maximal.unitCompletion {m p k : ℕ} {ι : Type} [Fintype ι] {y : ι → Geometry.Vec m} (hp : 3 ≤ p) (ho : p % 2 = 1)
+  (hd : p * p = m + 2) (h : Geometry.System y (1 / ↑p)) (hc : Fintype.card ι + k = Bounds.cap m) (hs : k ≤ Bounds.L p) :
+  ∃! T, Geometry.Completes (↑p) (Geometry.project (↑p) y) T
+Gerzon.Maximal.globalAlternative {m : ℕ} (hm : 7 ≤ m) : Maximal.N m = Bounds.cap m ∨ Maximal.N m ≤ (m * m - 5) / 2
+Gerzon.Maximal.criticalDimension {p : ℕ} (hp : 3 ≤ p) (ho : p % 2 = 1) (hn : Maximal.N (Bounds.d p) < Bounds.D p) :
+  Maximal.N (Bounds.d p) ≤ Bounds.D p - Bounds.L p - 1
+Gerzon.Maximal.otherDimension {m : ℕ} (hm : 7 ≤ m) (hne : ∀ (p : ℕ), 3 ≤ p → p % 2 = 1 → p * p ≠ m + 2) :
+  Maximal.N m ≤ Bounds.cap (m - 1)
+Gerzon.Hole.ambient_one {d : ℕ} {ι : Type} [Fintype ι] {q : ℝ} {v : ι → Geometry.Vec d} (h : Hole.Data q v)
+  (ho : Hole.IsOdd q) (hr : ↑(Geometry.columns v).rank ≤ Hole.extent q) :
+  ↑(Geometry.columns v).rank = q ^ 2 - 2 ∧ ∃! Y, ∃ y, Hole.added q v y ∧ Geometry.P y = Y
+Gerzon.Maximal.ambient_large {ι : Type} [Fintype ι] {m p k : ℕ} {v : ι → Geometry.Vec m}
+  (hp : 3 * Maximal.margin + 101 ≤ p) (ho : p % 2 = 1) (hn : ∀ (i : ι), Geometry.ip (v i) (v i) = ↑p)
+  (he : ∀ (i j : ι), i ≠ j → Geometry.ip (v i) (v j) ^ 2 = 1) (hc : Fintype.card ι + k = Bounds.D p)
+  (hk : k ≤ Bounds.L p) (hs : (Geometry.columns v).rank ≤ Bounds.R p) :
+  (Geometry.columns v).rank = Bounds.d p ∧
+    ∃! T, Geometry.Completes (↑p) (Finset.image (fun i => Geometry.P (Geometry.inSpan v i)) Finset.univ) T
+Gerzon.Maximal.intervalOne {m p : ℕ} (hp : 19 ≤ p) (ho : p % 2 = 1) (hm : m ≤ Bounds.R p)
+  (hex : Maximal.N (Bounds.d p) < Bounds.D p) : Maximal.N m ≤ Bounds.D p - 2
+Gerzon.Maximal.intervalStrong {m p : ℕ} (hp : 3 * Maximal.margin + 101 ≤ p) (ho : p % 2 = 1) (hm : m ≤ Bounds.R p)
+  (hex : Maximal.N (Bounds.d p) < Bounds.D p) : Maximal.N m ≤ Bounds.D p - Bounds.L p - 1
+Gerzon.Flat.pairingRank.{u_1, u_2} {W : Type u_1} {E : Type u_2} [NormedAddCommGroup W] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ W] [InnerProductSpace ℝ E] [FiniteDimensional ℝ W] [FiniteDimensional ℝ E]
+  {β : W →ₗ[ℝ] W →ₗ[ℝ] E} (hs : Flat.Symmetric β) (hf : Flat.IsFlat β) (hr : Flat.NoRankOne β) (V U : Submodule ℝ W)
+  (hn : Flat.Nondeg β V U) :
+  3 * (Module.finrank ℝ ↥V + Module.finrank ℝ ↥U) ≤ 4 * Flat.pairRank (Flat.supportSpan β V) (Flat.supportSpan β U)
+Gerzon.Flat.flatRank.{u_1, u_2} {W : Type u_1} {E : Type u_2} [NormedAddCommGroup W] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ W] [InnerProductSpace ℝ E] [FiniteDimensional ℝ W] [FiniteDimensional ℝ E]
+  {β : W →ₗ[ℝ] W →ₗ[ℝ] E} (hs : Flat.Symmetric β) (hf : Flat.IsFlat β) (hr : Flat.NoRankOne β)
+  (hk : ∀ (x : W), (∀ (y : W), (β x) y = 0) → x = 0) : 3 * Module.finrank ℝ W ≤ 2 * Module.finrank ℝ E
+Gerzon.Flat.extraction.{u, v} {W : Type u} {E : Type v} [NormedAddCommGroup W] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ W] [InnerProductSpace ℝ E] [FiniteDimensional ℝ W] [FiniteDimensional ℝ E]
+  {β : W →ₗ[ℝ] W →ₗ[ℝ] E} (hs : Flat.Symmetric β) (hf : Flat.IsFlat β)
+  (hk : ∀ (x : W), (∀ (y : W), (β x) y = 0) → x = 0) :
+  ∃ b B j e,
+    Orthonormal ℝ e ∧
+      3 * Module.finrank ℝ W ≤ 2 * Module.finrank ℝ E + j ∧
+        ∀ (i : Fin j), e i ∈ Set.range ⇑B ∧ Module.finrank ℝ ↥(LinearMap.range (Flat.coeff β (e i))) = 1
+Gerzon.Flat.Sharpness.sharp :
+  Flat.Symmetric Flat.Sharpness.β ∧
+    Flat.IsFlat Flat.Sharpness.β ∧
+      Flat.NoRankOne Flat.Sharpness.β ∧
+        Flat.valueSpan Flat.Sharpness.β = ⊤ ∧
+          (∀ (x : Flat.Sharpness.W), (∀ (y : Flat.Sharpness.W), (Flat.Sharpness.β x) y = 0) → x = 0) ∧
+            Module.finrank ℝ Flat.Sharpness.W = 4 ∧ Module.finrank ℝ ↥Flat.Sharpness.E = 6
+Gerzon.Flat.Sharpness.multiples (n : ℕ) :
+  Flat.Symmetric (Flat.copies Flat.Sharpness.β n) ∧
+    Flat.IsFlat (Flat.copies Flat.Sharpness.β n) ∧
+      Flat.NoRankOne (Flat.copies Flat.Sharpness.β n) ∧
+        Flat.valueSpan (Flat.copies Flat.Sharpness.β n) = ⊤ ∧
+          (∀ (x : Flat.Copies Flat.Sharpness.W n),
+              (∀ (y : Flat.Copies Flat.Sharpness.W n), ((Flat.copies Flat.Sharpness.β n) x) y = 0) → x = 0) ∧
+            Module.finrank ℝ (Flat.Copies Flat.Sharpness.W n) = n * 4 ∧
+              Module.finrank ℝ (Flat.Copies (↥Flat.Sharpness.E) n) = n * 6
+Gerzon.Geometry.Critical.exists_residual {d : ℕ} {ι : Type} [Fintype ι] {q : ℝ} {v : ι → Geometry.Vec d}
+  (h : Geometry.Critical q v) {k : ℕ} (hc : Fintype.card ι + k = (d + 1).choose 2) : ∃ B, Geometry.Residual q v B
+Gerzon.Geometry.Residual.tensor {d : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ] {q : ℝ} {v : ι → Geometry.Vec d}
+  {B : κ → Geometry.Symm d} (h : Geometry.Residual q v B) (A : Geometry.Symm d) :
+  Geometry.Phi B A =
+    A + (Geometry.tr A / 2) • Geometry.eye d -
+      ∑ i, (Geometry.frob A (Geometry.P (v i)) / (q ^ 2 - 1)) • Geometry.P (v i)
+Gerzon.Geometry.Residual.flat {d : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ] {q : ℝ} {v : ι → Geometry.Vec d}
+  {B : κ → Geometry.Symm d} (h : Geometry.Residual q v B) (a b c e : Fin d) :
+  ∑ j, B j s(a, b) * B j s(c, e) = ∑ j, B j s(a, c) * B j s(b, e)
+Gerzon.Geometry.Residual.squares {d : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ] {q : ℝ} {v : ι → Geometry.Vec d}
+  {B : κ → Geometry.Symm d} (h : Geometry.Residual q v B) (a b : Fin d) :
+  Geometry.R B s(a, b) = ∑ j, ∑ c, B j s(a, c) * B j s(c, b)
+Gerzon.Geometry.Residual.traces {d : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ] {q : ℝ} {v : ι → Geometry.Vec d}
+  {B : κ → Geometry.Symm d} (h : Geometry.Residual q v B) :
+  let c := ↑(Fintype.card κ) / (q ^ 2 - 1);
+  Geometry.tr (Geometry.R B) = q ^ 2 * c ∧ Geometry.frob (Geometry.R B) (Geometry.R B) = q ^ 2 * c * (1 + c)
+Gerzon.Geometry.Residual.obstruction {d k : ℕ} {ι : Type} [Fintype ι] {v : ι → Geometry.Vec d}
+  {B : Fin k → Geometry.Symm d} {p : ℕ} (h : Geometry.Residual (↑p) v B) (hk : 0 < k)
+  (terminal : ¬∃ y, Geometry.ip y y = ↑p ∧ ∀ (i : ι), Geometry.g (↑p) (Geometry.P y) (Geometry.P (v i)) = 0) :
+  Threshold.RankBounds (p * p) k (Geometry.mat (Geometry.R B)).rank
+Gerzon.Geometry.terminalDeficiency {d p k : ℕ} {S : Finset (Geometry.Symm d)} (hp : 3 ≤ p) (hodd : p % 2 = 1)
+  (h : Geometry.Lines (↑p) S) (hc : S.card + k = (d + 1).choose 2) (hk : 0 < k)
+  (terminal : ¬∃ y, Geometry.ip y y = ↑p ∧ ∀ A ∈ S, Geometry.g (↑p) (Geometry.P y) A = 0) :
+  ((p * p + 3) / 2 + if p % 3 = 0 then 0 else 1) ≤ k
+Gerzon.Geometry.smallUnique {d : ℕ} {q : ℝ} {S T U : Finset (Geometry.Symm d)} (hT : Geometry.Lines q T)
+  (hU : Geometry.Lines q U) (ht : T.card = (d + 1).choose 2) (hu : U.card = (d + 1).choose 2) (hst : S ⊆ T)
+  (hsu : S ⊆ U) (small : T.card - S.card ≤ d) : T = U
+Gerzon.Geometry.refinedCompletion {d p k : ℕ} {S : Finset (Geometry.Symm d)} (hp : 101 ≤ p) (hodd : p % 2 = 1)
+  (h : Geometry.Lines (↑p) S) (hc : S.card + k = (d + 1).choose 2) (hs : 1000 * k ≤ 503 * (p * p)) :
+  ∃! T, Geometry.Completes (↑p) S T
+Gerzon.Flat.chain.{u_1, u_2} {W : Type u_1} {E : Type u_2} [NormedAddCommGroup W] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ W] [InnerProductSpace ℝ E] {β : W →ₗ[ℝ] W →ₗ[ℝ] E} [FiniteDimensional ℝ W]
+  [FiniteDimensional ℝ E] (hs : Flat.Symmetric β) (hf : Flat.IsFlat β) (hr : Flat.NoRankOne β)
+  (hk : ∀ (x : W), (∀ (y : W), (β x) y = 0) → x = 0) {rho v : ℕ}
+  (hρ : 4 * Module.finrank ℝ E = 6 * Module.finrank ℝ W + rho) (hv : 1 ≤ v) (hsize : 4 * v + rho ≤ Module.finrank ℝ W) :
+  ∃ V U,
+    Module.finrank ℝ ↥V = v ∧
+      Module.finrank ℝ ↥U = v ∧
+        (∀ x ∈ V, ∀ y ∈ U, (β x) y = 0) ∧
+          Module.finrank ℝ ↥(Flat.annihilator β V)ᗮ ≤ 3 * v + rho ∧
+            Module.finrank ℝ ↥(Flat.annihilator β U)ᗮ ≤ 3 * v + rho
+Gerzon.Uniqueness.uniqueness {ι : Type} {d : ℕ} {q : ℝ} {x : ι → Geometry.Vec d} [Fintype ι] (hq : 11 ≤ q)
+  (hd : ↑d ≤ q ^ 2) (h : Geometry.System x (1 / q)) {y : Geometry.Vec d} (hy : Geometry.ip y y = 1)
+  (hnew : ∀ (i : ι), |Geometry.ip (x i) y| < 1)
+  (hspan : Geometry.P y ∈ Submodule.span ℝ (Set.range fun i => Geometry.P (x i))) :
+  (q - 1) * (q ^ 2 - 1) ≤ ↑(Uniqueness.exceptional q x y).card ∧
+    (↑(Uniqueness.exceptional q x y).card = (q - 1) * (q ^ 2 - 1) →
+      Uniqueness.equality_case (Uniqueness.exceptional q x y) q x y)
+Gerzon.Uniqueness.overlap {d : ℕ} {ι κ : Type} {q : ℝ} {x : ι → Geometry.Vec d} {z : κ → Geometry.Vec d} [Fintype ι]
+  [Fintype κ] (hq : 11 ≤ q) (hd : ↑d ≤ q ^ 2) (h : Geometry.System x (1 / q)) (g : Geometry.System z (1 / q))
+  (hx : Fintype.card ι = (d + 1).choose 2) (hz : Fintype.card κ = (d + 1).choose 2) (s : Finset ι)
+  (hs : ∀ i ∈ s, ∃ j, Geometry.P (x i) = Geometry.P (z j)) (hn : ↑(Fintype.card ι) - ↑s.card < (q - 1) * (q ^ 2 - 1)) :
+  (Set.range fun i => Geometry.P (x i)) = Set.range fun j => Geometry.P (z j)
+Gerzon.Geometry.largeUnique {d : ℕ} {q : ℝ} {S T U : Finset (Geometry.Symm d)} (hq : 11 ≤ q)
+  (hT : Geometry.Completes q S T) (hU : Geometry.Completes q S U) (hk : ↑T.card - ↑S.card < (q - 1) * (q ^ 2 - 1)) :
+  T = U
+Gerzon.Uniqueness.design {d : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ] {x : ι → Geometry.Vec d} {z : κ → Geometry.Vec d}
+  {A : Finset ι} {C : Finset κ} {Q : ℕ} (hQ : 11 ≤ ↑Q) (hd : ↑d + 2 = ↑Q ^ 2) (h : Geometry.System x (1 / ↑Q))
+  (g : Geometry.System z (1 / ↑Q)) (hx : Fintype.card ι = (d + 1).choose 2) (hz : Fintype.card κ = (d + 1).choose 2)
+  (hA : Uniqueness.Difference x z (↑Q) A) (hC : Uniqueness.Difference z x (↑Q) C) :
+  IsSquare (Q + 1) ∧ Uniqueness.BlockParameters (↑Q) x z A C ∧ Uniqueness.BlockParameters (↑Q) z x C A
+Gerzon.Projective.wholeChart.{u_1, u_2} {d : ℕ} {ι : Type u_1} [Fintype ι] {q : ℝ} {v : ι → Geometry.Vec d}
+  {A : Type u_2} [CommRing A] [Algebra ℂ A] {y : Fin d → A} (hv : Submodule.span ℝ (Set.range v) = ⊤) (hq : q ≠ 0)
+  (he : Projective.Equations q v y) (hy : Ideal.span (Set.range y) = ⊤) (o : ι) : ∃! r, Projective.Chart q v o (r • y)
+Gerzon.Projective.finiteReduced.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] {q : ℝ} {v : ι → Geometry.Vec d}
+  (hv : Submodule.span ℝ (Set.range v) = ⊤) (hq : q ≠ 0) (o : ι) :
+  Module.Finite ℂ (Projective.RingChart q v o) ∧ IsReduced (Projective.RingChart q v o)
+Gerzon.Projective.pointReal.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] {q : ℝ} {v : ι → Geometry.Vec d} {o : ι}
+  (hv : Submodule.span ℝ (Set.range v) = ⊤) (hq : q ≠ 0) (y : Projective.Point q v o) :
+  (fun j => ↑(Projective.realVec y j)) = ↑y
+Gerzon.Projective.criticalVeronese {d : ℕ} {q : ℝ} {S : Finset (Geometry.Symm d)} (h : Geometry.Lines q S)
+  (y : Fin d → ℂ) :
+  Projective.Equations q h.vec y ↔
+    ∀ X ∈ S,
+      Geometry.g q (fun a => (Projective.veronese y a).re) X = 0 ∧
+        Geometry.g q (fun a => (Projective.veronese y a).im) X = 0
+Gerzon.Projective.projectiveCompletion {d p k : ℕ} {S : Finset (Geometry.Symm d)} (hp : 3 ≤ p) (hodd : p % 2 = 1)
+  (h : Geometry.Lines (↑p) S) (hc : S.card + k = (d + 1).choose 2) (hs : k ≤ Threshold.limit p) :
+  Nonempty { x // x ∈ S } ∧
+    ∀ (o : { x // x ∈ S }),
+      (Module.Finite ℂ (Projective.RingChart (↑p) h.vec o) ∧ IsReduced (Projective.RingChart (↑p) h.vec o)) ∧
+        Finite (Projective.Point (↑p) h.vec o) ∧
+          (∀ (y : Projective.Point (↑p) h.vec o), (fun j => ↑(Projective.realVec y j)) = ↑y) ∧
+            Nat.card (Projective.Point (↑p) h.vec o) = k ∧
+              LinearIndependent ℝ Projective.projector ∧
+                ∀ (A : Geometry.Symm d),
+                  A ∈ Submodule.span ℝ (Set.range Projective.projector) ↔ ∀ C ∈ S, Geometry.g (↑p) A C = 0
+Gerzon.Geometry.System.absolute {d : ℕ} {ι : Type} [Fintype ι] {x : ι → Geometry.Vec d} {α : ℝ}
+  (h : Geometry.System x α) : Fintype.card ι ≤ (d + 1).choose 2
+Gerzon.Maximal.relativeMaximum {m : ℕ} {α : ℝ} (ha : 0 ≤ α ∧ α < 1) (hd : ↑m * α ^ 2 < 1) :
+  ↑(Maximal.Nα α m) ≤ ↑m * (1 - α ^ 2) / (1 - ↑m * α ^ 2)
+Gerzon.OddAngle.oddReciprocal {n m : ℕ} {x : Fin n → Geometry.Vec m} {a : ℝ} (h : Geometry.System x a)
+  (hn : 2 * m < n) : ∃ p, 3 ≤ p ∧ p % 2 = 1 ∧ a = 1 / ↑p
+Gerzon.Dense.bound {m n p : ℕ} {x : Fin n → Geometry.Vec m} (hp : 3 ≤ p) (ho : p % 2 = 1)
+  (h : Geometry.System x (1 / ↑p)) (h4 : 29 ≤ n → 4 * (m - 1) ≤ n) (h5 : m * m ≤ 5 * n) : n ≤ Bounds.D p
+Gerzon.Maximal.angleRigid {m n : ℕ} {x : Fin n → Geometry.Vec m} {α : ℝ} (hm : 7 ≤ m) (h : Geometry.System x α)
+  (hn : Bounds.cap (m - 1) < n) :
+  Submodule.span ℝ (Set.range x) = ⊤ ∧ ∃ p, 3 ≤ p ∧ p % 2 = 1 ∧ p * p = m + 2 ∧ α = 1 / ↑p
+Gerzon.Geometry.Two.twoDistance {r p k : ℕ} {S : Finset (Geometry.Vec r)} (hp : 3 ≤ p) (ho : p % 2 = 1)
+  (hd : p * p = r + 3) (hc : S.card + k = r * (r + 3) / 2) (hs : k ≤ Threshold.limit p) (h : Geometry.Two.Good (↑p) S) :
+  ∃! T, S ⊆ T ∧ Geometry.Two.Good (↑p) T ∧ T.card = r * (r + 3) / 2
+def Gerzon.Maximal.margin : ℕ :=
+10 ^ 30 + 2
+Gerzon.Maximal.spanDimension {ι : Type} [Fintype ι] {m p k : ℕ} {v : ι → Geometry.Vec m} (hp : 101 ≤ p)
+  (hn : ∀ (i : ι), Geometry.ip (v i) (v i) = ↑p) (he : ∀ (i j : ι), i ≠ j → Geometry.ip (v i) (v j) ^ 2 = 1)
+  (hc : Fintype.card ι + k = Bounds.D p) (hk : k + Maximal.margin * p ≤ p * p)
+  (hs : (Geometry.columns v).rank ≤ 2 * (p * p)) : (Geometry.columns v).rank = Bounds.d p
+Gerzon.Maximal.angleLarge {ι : Type} [Fintype ι] {m p : ℕ} {x : ι → Geometry.Vec m} {α : ℝ} (h : Geometry.System x α)
+  (hp : 19 ≤ p) (ho : p % 2 = 1) (hm : m ≤ Bounds.R p) (hn : Bounds.D p - Bounds.L p ≤ Fintype.card ι) :
+  α = 1 / ↑p ∧ Fintype.card ι ≤ Bounds.D p
+Gerzon.Maximal.angleSmall {ι : Type} [Fintype ι] {m p : ℕ} {x : ι → Geometry.Vec m} {α : ℝ} (h : Geometry.System x α)
+  (hm : p = 7 ∧ m ≤ 75 ∨ p = 9 ∧ m ≤ 116 ∨ p = 13 ∧ m ≤ 221) (hn : Bounds.D p - 1 ≤ Fintype.card ι) :
+  α = 1 / ↑p ∧ Fintype.card ι ≤ Bounds.D p
+structure Gerzon.Maximal.SphereFive {m : ℕ} {ι : Type} [Fintype ι] (y : ι → Geometry.Vec m) : Prop
+number of parameters: 4
+fields:
+  Gerzon.Maximal.SphereFive.positive : 0 < m
+  Gerzon.Maximal.SphereFive.count : Fintype.card ι = m * (m + 1)
+  Gerzon.Maximal.SphereFive.distinct : Function.Injective y
+  Gerzon.Maximal.SphereFive.unit : ∀ (i : ι), Geometry.ip (y i) (y i) = 1
+  Gerzon.Maximal.SphereFive.odd : ∀ k ≤ 5, Odd k → ∀ (a : Fin k → Fin m), ∑ i, ∏ j, y i (a j) = 0
+  Gerzon.Maximal.SphereFive.second : ∀ (a b : Fin m), ↑m * ∑ i, y i a * y i b = ↑(Fintype.card ι) * Geometry.delta a b
+  Gerzon.Maximal.SphereFive.fourth : ∀ (a b c e : Fin m),
+      ↑m * (↑m + 2) * ∑ i, y i a * y i b * (y i c * y i e) = ↑(Fintype.card ι) * Maximal.fourthTensor a b c e
+constructor:
+  Gerzon.Maximal.SphereFive.mk {m : ℕ} {ι : Type} [Fintype ι] {y : ι → Geometry.Vec m} (positive : 0 < m)
+    (count : Fintype.card ι = m * (m + 1)) (distinct : Function.Injective y)
+    (unit : ∀ (i : ι), Geometry.ip (y i) (y i) = 1)
+    (odd : ∀ k ≤ 5, Odd k → ∀ (a : Fin k → Fin m), ∑ i, ∏ j, y i (a j) = 0)
+    (second : ∀ (a b : Fin m), ↑m * ∑ i, y i a * y i b = ↑(Fintype.card ι) * Geometry.delta a b)
+    (fourth :
+      ∀ (a b c e : Fin m),
+        ↑m * (↑m + 2) * ∑ i, y i a * y i b * (y i c * y i e) = ↑(Fintype.card ι) * Maximal.fourthTensor a b c e) :
+    Maximal.SphereFive y
+def Gerzon.Maximal.TightDesign : ℕ → Prop :=
+fun q => ∃ y, Maximal.SphereFive y
+Gerzon.Maximal.designOfSystem {q : ℕ} (hq : 3 ≤ q) {x : Fin (Bounds.D q) → Geometry.Vec (Bounds.d q)}
+  (h : Geometry.System x (1 / ↑q)) : Maximal.TightDesign q
+def Gerzon.Citations.Xu : Prop :=
+∀ (m : ℕ),
+  0 < m →
+    m % 2 = 0 →
+      ¬2 ^ 6 ∣ m * (m + 1) →
+        ((m % 3 = 1 ∧ ∀ (p : ℕ), Nat.Prime p → 7 ≤ p → p % 4 = 3 → ¬p ^ 2 ∣ m * (m + 1)) ∨
+            m % 3 = 0 ∧
+              3 ∣ m * (m + 1) ∧
+                ¬3 ^ 2 ∣ m * (m + 1) ∧ ∀ (p : ℕ), Nat.Prime p → 5 ≤ p → p % 12 ≠ 1 → ¬p ^ 2 ∣ m * (m + 1)) →
+          ¬Maximal.TightDesign (2 * m + 1)
+Gerzon.Citations.branch1 (hu : Citations.Xu) (q : ℕ) (h : Bounds.xu1 q) : ¬Maximal.TightDesign q
+Gerzon.Citations.branch2 (hu : Citations.Xu) (q : ℕ) (h : Bounds.xu2 q) : ¬Maximal.TightDesign q
+Gerzon.Bounds.xu_table_conditions : Bounds.xu1 33 ∧ Bounds.xu1 177 ∧ Bounds.xu1 201 ∧ Bounds.xu2 193 ∧ Bounds.xu2 337
+Gerzon.Bounds.critical_table :
+  Bounds.row 7 47 (2 * 2 * 3) 26 1127 1101 ∧
+    Bounds.row 9 79 (2 * 2 * 5) 41 3159 3118 ∧
+      Bounds.row 13 167 (2 * 3 * 7) 86 14027 13941 ∧
+        Bounds.row 21 439 (2 * 5 * 11) 221 96579 96358 ∧
+          Bounds.row 33 1087 (2 * 2 * 2 * 2 * 17) 545 591327 590782 ∧
+            Bounds.row 177 31327 (2 * 2 * 2 * 11 * 89) 15758 490706127 490690369 ∧
+              Bounds.row 193 37247 (2 * 2 * 2 * 2 * 2 * 3 * 97) 18736 693688127 693669391 ∧
+                Bounds.row 201 40399 (2 * 2 * 5 * 5 * 101) 20321 816059799 816039478 ∧
+                  Bounds.row 337 113567 (2 * 2 * 2 * 3 * 7 * 13 * 13) 57125 6448788527 6448731402
+Gerzon.Bounds.interval_table :
+  Bounds.relative_endpoint 7 75 1000 ∧
+    Bounds.relative_endpoint 9 116 2784 ∧
+      Bounds.relative_endpoint 13 221 12376 ∧
+        Bounds.D 7 - 2 = 1126 ∧
+          Bounds.D 9 - 2 = 3158 ∧
+            Bounds.D 13 - 2 = 14026 ∧
+              Bounds.R 21 = 526 ∧ Bounds.D 21 - 2 = 96578 ∧ Bounds.R 33 = 1222 ∧ Bounds.D 33 - 2 = 591326
+Gerzon.Even.endpoint9 : Maximal.N (Bounds.d 9) < Bounds.D 9
+Gerzon.Even.endpoint21 : Maximal.N (Bounds.d 21) < Bounds.D 21
+Gerzon.Citations.bothTables (h7 : ¬Maximal.TightDesign 7) (hu : Citations.Xu) :
+  (Maximal.N 47 ≤ 1101 ∧
+      Maximal.N 79 ≤ 3118 ∧
+        Maximal.N 167 ≤ 13941 ∧
+          Maximal.N 439 ≤ 96358 ∧
+            Maximal.N 1087 ≤ 590782 ∧
+              Maximal.N 31327 ≤ 490690369 ∧
+                Maximal.N 37247 ≤ 693669391 ∧ Maximal.N 40399 ≤ 816039478 ∧ Maximal.N 113567 ≤ 6448731402) ∧
+    Maximal.Comparison 7 47 75 1127 1101 1126 ∧
+      Maximal.Comparison 9 79 116 3159 3118 3158 ∧ Maximal.Comparison 13 167 221 14027 13941 14026
+Gerzon.Citations.concrete33 (hu : Citations.Xu) :
+  Bounds.R 33 = 1222 ∧ Maximal.Comparison 33 1087 1222 591327 590782 591326
+def Gerzon.Maximal.intervalOK : ℕ → Prop :=
+fun p => p % 2 = 1 ∧ ∀ (m : ℕ), Bounds.d p ≤ m → m ≤ Bounds.R p → Maximal.N m ≤ Bounds.D p - 503 * (p * p) / 1000 - 1
+Gerzon.Even.positiveDensity : ∃ Y₀, ∀ Y ≥ Y₀, Y ≤ 384 * (Finset.filter Maximal.intervalOK (Finset.range Y)).card
+Gerzon.Congruences.RealFrame.scalar_congruence_gap {d n : ℕ} {v : Fin n → Congruences.RealFrame.V d} {q : ℝ}
+  (h : Congruences.RealFrame.Frame v q) {Q : ℤ} (hQ : q = ↑Q) {m z D : ℝ} (hm : (q ^ 2 - 1) / 2 ≤ m)
+  (hc : Congruences.RealFrame.scalarCongruence v m z) (hD : D = ↑d * (q ^ 2 - 1) / 2) : ↑n = D ∨ ↑n ≤ 23 / 24 * D
+Gerzon.Congruences.RealFrame.zero_congruence_gap {d n : ℕ} {v : Fin n → Congruences.RealFrame.V d} {q : ℝ}
+  (h : Congruences.RealFrame.Frame v q) {Q : ℤ} (hQ : q = ↑Q) (hodd : Q % 2 = 1)
+  (hc : Congruences.RealFrame.scalarCongruence v (q ^ 2 - 1) 0) {D : ℝ} (hD : D = ↑d * (q ^ 2 - 1) / 2) :
+  ↑n ≤ 23 / 24 * D
+Gerzon.Congruences.RealFrame.rank_one_matrix {n d : ℕ} {q : ℝ} {v : Fin n → Congruences.RealFrame.V d}
+  (h : Congruences.RealFrame.Frame v q) {Q : ℤ} {p e : ℕ} (hQ : q = ↑Q) (hq : 11 ≤ Q) (hodd : Q % 2 = 1)
+  (hp : Nat.Prime p) (hpodd : 2 < p) (he : 0 < e) (hcop : (p ^ e).Coprime (Q * Q - 1).natAbs) {D a : ℝ}
+  (hD : D = ↑d * (q ^ 2 - 1) / 2) (ha : a = q * (q ^ 2 - 1) / 2) (hm : (q ^ 2 - 1) / 2 ≤ ↑p ^ e)
+  (E : Matrix (Fin n) (Fin n) ℤ) (hr : (E.map ⇑(Int.castRingHom ℚ)).rank ≤ 1)
+  (herr :
+    ∀ (i j : Fin n),
+      ∃ t, (Congruences.RealFrame.gram v ^ 2 - a • Congruences.RealFrame.gram v) i j = ↑(E i j) + ↑p ^ e * ↑t) :
+  (↑n = D ∨ ↑n + 1 = D ∨ ↑n < 63 / 64 * D) ∧ (↑n + 1 = D → Congruences.RealFrame.oneMore v q)
+Gerzon.Congruences.RealFrame.integral_rank_eventually {d n : ℕ → ℕ} {q D : ℕ → ℝ}
+  (v : (i : ℕ) → Fin (n i) → Congruences.RealFrame.V (d i)) (h : ∀ (i : ℕ), Congruences.RealFrame.Frame (v i) (q i))
+  (hD : ∀ (i : ℕ), D i = ↑(d i) * (q i ^ 2 - 1) / 2) (hlarge : ∀ (R : ℝ), ∃ N, ∀ (i : ℕ), N ≤ i → R ≤ q i)
+  (hsmall : ∀ (ε : ℝ), 0 < ε → ∃ N, ∀ (i : ℕ), N ≤ i → D i - ↑(n i) ≤ ε * q i ^ 4) (ρ : ℝ) :
+  0 < ρ →
+    ∃ N,
+      ∀ (i : ℕ),
+        N ≤ i →
+          ∀ (T : Congruences.RealFrame.M (d i)),
+            Matrix.transpose T = T →
+              T ≠ 0 →
+                (∀ (j l : Fin (n i)), ∃ z, v i l ⬝ᵥ Matrix.mulVec T (v i j) = ↑z) →
+                  (1 / 3 - ρ) * q i ^ 2 * ↑(Matrix.rank T) ≤ (↑(Matrix.rank T) + 2) * (T * T).trace
+Gerzon.Congruences.RealFrame.subset_eventually {d n : ℕ → ℕ} {q D : ℕ → ℝ}
+  (v : (i : ℕ) → Fin (n i) → Congruences.RealFrame.V (d i)) (h : ∀ (i : ℕ), Congruences.RealFrame.Frame (v i) (q i))
+  (hQ : ∀ (i : ℕ), ∃ z, q i = 1 + 2 * ↑z) (hD : ∀ (i : ℕ), D i = ↑(d i) * (q i ^ 2 - 1) / 2)
+  (hlarge : ∀ (R : ℝ), ∃ N, ∀ (i : ℕ), N ≤ i → R ≤ q i)
+  (hsmall : ∀ (ε : ℝ), 0 < ε → ∃ N, ∀ (i : ℕ), N ≤ i → D i - ↑(n i) ≤ ε * q i ^ 4) :
+  ∃ N,
+    ∀ (i : ℕ),
+      N ≤ i →
+        ∀ (S : Finset (Fin (n i))) (z b : ℝ),
+          b = q i ^ 2 - 1 →
+            0 < ↑S.card →
+              ↑S.card < ↑(n i) →
+                Congruences.RealFrame.subsetCongruence (v i) S b z →
+                  ∃ w k,
+                    w ⬝ᵥ w = q i / 3 ∧
+                      (∀ (j : Fin (n i)), ∃ a, v i j ⬝ᵥ w = ↑a) ∧
+                        ((↑S.card = q i ^ 2 * b / 6 ∧
+                            z + b * ↑k = b * q i / 6 ∧
+                              Congruences.RealFrame.subsetOp (v i) S =
+                                  (b * q i / 6) • 1 + b • Congruences.RealFrame.proj w ∧
+                                ∀ (j : Fin (n i)), (v i j ⬝ᵥ w) ^ 2 = if j ∈ S then 1 else 0) ∨
+                          ↑S.card = (q i ^ 2 - 3) * b / 3 ∧
+                            z + b * ↑k = b * q i / 3 ∧
+                              Congruences.RealFrame.subsetOp (v i) S =
+                                  (b * q i / 3) • 1 - b • Congruences.RealFrame.proj w ∧
+                                ∀ (j : Fin (n i)), (v i j ⬝ᵥ w) ^ 2 = 1 - if j ∈ S then 1 else 0)
+Gerzon.Congruences.RealFrame.tight_dual_partition {d n : ℕ} {v : Fin n → Congruences.RealFrame.V d} {q : ℝ}
+  (h : Congruences.RealFrame.Frame v q) (hn : ↑n = ↑d * (q ^ 2 - 1) / 2) (w : Congruences.RealFrame.V d)
+  (hw : w ⬝ᵥ w = q / 3) (hint : ∀ (i : Fin n), ∃ a, v i ⬝ᵥ w = ↑a) :
+  ∃ S,
+    ↑S.card = q ^ 2 * (q ^ 2 - 1) / 6 ∧
+      ↑Sᶜ.card = (q ^ 2 - 3) * (q ^ 2 - 1) / 3 ∧
+        (∀ (i : Fin n), (v i ⬝ᵥ w) ^ 2 = if i ∈ S then 1 else 0) ∧
+          Congruences.RealFrame.subsetOp v S = ((q ^ 2 - 1) * q / 6) • 1 + (q ^ 2 - 1) • Congruences.RealFrame.proj w ∧
+            Congruences.RealFrame.subsetOp v Sᶜ = ((q ^ 2 - 1) * q / 3) • 1 - (q ^ 2 - 1) • Congruences.RealFrame.proj w
+Gerzon.Congruences.Covering.covering_quotient {p n d e s t u q : ℕ} [Fact (Nat.Prime p)]
+  (W : Congruences.Covering.RealMat d n) (hq : 3 ≤ q)
+  (hdiag : ∀ (i : Fin n), Matrix.transpose W i ⬝ᵥ Matrix.transpose W i = ↑q)
+  (hoff :
+    ∀ (i j : Fin n),
+      i ≠ j → Matrix.transpose W i ⬝ᵥ Matrix.transpose W j = 1 ∨ Matrix.transpose W i ⬝ᵥ Matrix.transpose W j = -1)
+  (he : 0 < e) (hexp : padicValNat p (q ^ 2 - 1) < 2 * e + padicValNat p 2)
+  (L : Congruences.Covering.SplitEquiv W p e s t) (I : Finset (Fin n)) (hcount : n ≤ I.card + u)
+  (hc :
+    ∀ j ∈ I,
+      (L ((Congruences.Covering.multiples W p e).mkQ (Congruences.Covering.generator W j))).1 = 0 ∨
+        (L ((Congruences.Covering.multiples W p e).mkQ (Congruences.Covering.generator W j))).2 = 0) :
+  min s t * min s t / 9 + n ≤ d * (d + 1) / 2 + u + 1
+Gerzon.Gap.strictGap :
+  Filter.limsup (fun d => ↑(Maximal.N d) / ↑d ^ 2) Filter.atTop < 1 / 2 ↔
+    ∃ ε, 0 < ε ∧ ∃ d₀, ∀ (d : ℕ), d₀ ≤ d → ↑(Maximal.N d) ≤ (1 / 2 - ε) * ↑d ^ 2
+Gerzon.Gap.windowExplicit :
+  Filter.limsup (fun d => ↑(Maximal.N d) / ↑d ^ 2) Filter.atTop < 1 / 2 ↔
+    ∃ η,
+      0 < η ∧
+        η < 1 ∧
+          ∃ q₀,
+            ∀ (q d n : ℕ),
+              q₀ ≤ q →
+                q % 2 = 1 →
+                  ∀ (x : Fin n → Geometry.Vec d),
+                    Geometry.System x (1 / ↑q) →
+                      Submodule.span ℝ (Set.range x) = ⊤ →
+                        Bounds.d q ≤ d → ↑d ≤ (1 + η) * ↑(Bounds.d q) → ↑n ≤ (1 - η) * ↑(Bounds.D q)
+Gerzon.Gap.spanConsequences {m n p k : ℕ} {x : Fin n → Geometry.Vec m} (hp : 3 * Maximal.margin + 101 ≤ p)
+  (ho : p % 2 = 1) (hx : Geometry.System x (1 / ↑p)) (hs : Submodule.span ℝ (Set.range x) = ⊤) (hm : m ≤ 2 * (p * p))
+  (hc : n + k = Bounds.D p) :
+  (k ≤ Bounds.L p → m = Bounds.d p ∧ ∃! T, Geometry.Completes (↑p) (Geometry.project (↑p) x) T) ∧
+    (Bounds.L p < k → k + Maximal.margin * p ≤ p * p → m = Bounds.d p) ∧
+      (Bounds.d p < m → p * p < k + Maximal.margin * p)
+Gerzon.Gap.limsupUpper : Filter.limsup (fun d => ↑(Maximal.N d) / ↑d ^ 2) Filter.atTop ≤ 1 / 2
+Gerzon.Gap.limsupDeCaen
+  (construct : ∀ (t : ℕ), 1 ≤ t → Maximal.attainable (3 * 2 ^ (2 * t - 1) - 1) (2 * (2 ^ (2 * t - 1)) ^ 2)) :
+  2 / 9 ≤ Filter.limsup (fun d => ↑(Maximal.N d) / ↑d ^ 2) Filter.atTop
+Gerzon.Gap.limsupTight (ht : ∀ (d₀ : ℕ), ∃ d ≥ d₀, Maximal.N d = Bounds.cap d) :
+  Filter.limsup (fun d => ↑(Maximal.N d) / ↑d ^ 2) Filter.atTop = 1 / 2
+Gerzon.Congruences.RealFrame.delete_one {n d N : ℕ} {q : ℝ} {w : Fin N → Congruences.RealFrame.V d}
+  (h : Congruences.RealFrame.Frame w q) {Q : ℤ} (hQ : q = ↑Q) (hn : ↑N = ↑d * (q ^ 2 - 1) / 2)
+  (e : Fin n ⊕ Fin 1 ≃ Fin N) :
+  let v := Congruences.RealFrame.retained w e;
+  (∃ s,
+      (∀ (i : Fin n), s i = 1 ∨ s i = -1) ∧
+        Congruences.RealFrame.gram v ^ 2 - (q * (q ^ 2 - 1) / 2) • Congruences.RealFrame.gram v =
+          -Matrix.vecMulVec s s) ∧
+    ∀ (z : ℝ), ¬Congruences.RealFrame.scalarCongruence v ((q ^ 2 - 1) / 2) z
+Gerzon.Congruences.RealFrame.zero_coefficient_eventually (ε : ℝ) (hε : 0 < ε) :
+  ∃ d₀,
+    ∀ (d n : ℕ),
+      d₀ ≤ d →
+        ∀ (v : Fin n → Congruences.RealFrame.V d) (Q : ℤ),
+          Congruences.RealFrame.Frame v ↑Q →
+            Q % 2 = 1 → Congruences.RealFrame.scalarCongruence v (↑Q ^ 2 - 1) 0 → ↑n ≤ (23 / 48 + ε) * ↑d ^ 2

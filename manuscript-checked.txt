@@ -1,0 +1,14 @@
+PASS 134 internal references, 77 unique labels, 38 citation keys in text, 21 bibliography entries
+PASS 29 numbered statements and their source lines match the report, including the citation 9.1 and conjecture 11.1
+PASS table 1   d=47..75   previous=1127   new=1101, 1126
+PASS table 1   d=79..116   previous=3159   new=3118, 3158
+PASS table 1   d=167..221   previous=14027   new=13941, 14026
+PASS table 2   q=7   d=47   M=12   ref=BMV   L=26   old=1127   new=1101
+PASS table 2   q=9   d=79   M=20   ref=BMV   L=41   old=3159   new=3118
+PASS table 2   q=13   d=167   M=42   ref=NV   L=86   old=14027   new=13941
+PASS table 2   q=21   d=439   M=110   ref=NV   L=221   old=96579   new=96358
+PASS table 2   q=33   d=1087   M=272   ref=X1   L=545   old=591327   new=590782
+PASS table 2   q=177   d=31327   M=7832   ref=X1   L=15758   old=490706127   new=490690369
+PASS table 2   q=193   d=37247   M=9312   ref=X2   L=18736   old=693688127   new=693669391
+PASS table 2   q=201   d=40399   M=10100   ref=X1   L=20321   old=816059799   new=816039478
+PASS table 2   q=337   d=113567   M=28392   ref=X2   L=57125   old=6448788527   new=6448731402
